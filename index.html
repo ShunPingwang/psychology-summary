@@ -221,6 +221,8 @@ svg .stk{stroke:var(--line)}
 .topbar-row .theme button{padding:4px 10px;font-size:.95rem}
 .topbar summary::after{white-space:nowrap}
 .topbar summary{gap:10px}
+.totop{position:fixed;z-index:8;right:calc(16px + env(safe-area-inset-right,0px));bottom:calc(16px + env(safe-area-inset-bottom,0px));padding:9px 16px;border-radius:99px;background:var(--accent);color:var(--surface);text-decoration:none;font-size:.9rem;box-shadow:0 4px 14px color-mix(in srgb,var(--ink) 25%,transparent)}
+.totop:hover{filter:brightness(1.08)}
 .foot{padding-block:36px 10px;color:var(--muted);font-size:.85rem;max-width:70ch}
 </style>
 <style>html{color-scheme:light}body{margin:0}img{max-width:100%}[hidden]{display:none!important}</style>
@@ -237,6 +239,7 @@ svg .stk{stroke:var(--line)}
   <div class="theme" role="group" aria-label="โหมดการแสดงผล"><button type="button" data-mode="light" aria-pressed="false" aria-label="โหมดกลางวัน" title="โหมดกลางวัน">☀</button><button type="button" data-mode="dark" aria-pressed="false" aria-label="โหมดกลางคืน" title="โหมดกลางคืน">☾</button></div>
 </div></div>
 
+<a class="totop" href="#top">↑ สารบัญ</a>
 <div class="shell">
   <nav class="rail" aria-label="สารบัญ">
     <div class="brand">สรุปจิตวิทยาเบื้องต้น<small>11 บท · ฉบับอ่านง่ายพร้อมแผนผัง</small></div>
