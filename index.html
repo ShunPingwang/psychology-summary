@@ -1,0 +1,1479 @@
+<!doctype html>
+<html lang="th">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>สรุปจิตวิทยาเบื้องต้น บทที่ 1–11</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Anuphan:wght@400;500;600;700&family=Mitr:wght@400;500;600&display=swap">
+<style>
+/* Layout: study notebook. Sticky chapter rail on the left (desktop), sticky top bar with dropdown (phone); each chapter = one section built from diagrams first, prose second. */
+:root{
+  --bg:#f2f4f7; --surface:#ffffff; --surface2:#e8ecf2; --ink:#18202c; --muted:#566173; --line:#d3d9e3;
+  --accent:#2c56c9; --c1:#2c56c9; --c2:#0b8a78; --c3:#b97800; --c4:#c43a6c; --c5:#6a4bc4; --c6:#3b8a2e;
+  --good:#0b8a78; --bad:#c43a3a;
+  --f-display:"Mitr","Anuphan",system-ui,sans-serif;
+  --f-body:"Anuphan","Sarabun","Leelawadee UI","Thonburi",system-ui,sans-serif;
+  --r:10px;
+}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){
+  --bg:#11161e; --surface:#19202b; --surface2:#222b38; --ink:#e7ebf2; --muted:#9aa6b8; --line:#2f3a4a;
+  --accent:#7d9cff; --c1:#7d9cff; --c2:#3fcdb6; --c3:#f0b23e; --c4:#f27aa3; --c5:#ae96ff; --c6:#7fcf6c;
+  --good:#3fcdb6; --bad:#ff7d7d; color-scheme:dark }}
+:root[data-theme="dark"]{
+  --bg:#11161e; --surface:#19202b; --surface2:#222b38; --ink:#e7ebf2; --muted:#9aa6b8; --line:#2f3a4a;
+  --accent:#7d9cff; --c1:#7d9cff; --c2:#3fcdb6; --c3:#f0b23e; --c4:#f27aa3; --c5:#ae96ff; --c6:#7fcf6c;
+  --good:#3fcdb6; --bad:#ff7d7d; color-scheme:dark }
+
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+@media (prefers-reduced-motion: reduce){html{scroll-behavior:auto}}
+body{background:var(--bg);color:var(--ink);font-family:var(--f-body);font-size:16.5px;line-height:1.75}
+a{color:var(--accent)}
+:focus-visible{outline:2px solid var(--accent);outline-offset:2px;border-radius:4px}
+h1,h2,h3,h4{font-family:var(--f-display);font-weight:500;line-height:1.3;text-wrap:balance;margin:0}
+p{margin:0}
+.en{color:var(--muted);font-size:.88em}
+
+/* ---------- shell ---------- */
+.shell{display:grid;grid-template-columns:270px minmax(0,1fr);gap:40px;max-width:1240px;margin:0 auto;
+  padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));padding-block:0 64px}
+.rail{position:sticky;top:env(safe-area-inset-top,0px);align-self:start;max-height:100vh;overflow-y:auto;padding-block:28px}
+.rail .brand{font-family:var(--f-display);font-size:1.05rem;line-height:1.35;margin-bottom:18px}
+.rail .brand small{display:block;font-family:var(--f-body);color:var(--muted);font-size:.8rem;letter-spacing:.02em}
+.toc{list-style:none;margin:0;padding:0;display:grid;gap:2px}
+.toc a{display:grid;grid-template-columns:30px 1fr;align-items:baseline;gap:6px;padding:7px 10px;border-radius:8px;text-decoration:none;color:var(--muted);font-size:.93rem;line-height:1.4}
+.toc a b{font-family:var(--f-display);font-weight:500;color:var(--ink);font-variant-numeric:tabular-nums}
+.toc a:hover{background:var(--surface2);color:var(--ink)}
+.toc a.on{background:var(--surface);color:var(--ink);box-shadow:inset 3px 0 0 var(--accent)}
+main{min-width:0;padding-block:28px 0}
+
+.topbar{display:none}
+@media (max-width: 900px){
+  .shell{grid-template-columns:minmax(0,1fr);gap:0}
+  .rail{display:none}
+  body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);z-index:10;background:var(--surface)}
+  .topbar{display:block;position:sticky;top:env(safe-area-inset-top,0px);z-index:9;background:var(--surface);border-bottom:1px solid var(--line);
+    padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+  .topbar details{padding-block:10px}
+  .topbar summary{cursor:pointer;font-family:var(--f-display);list-style:none;display:flex;justify-content:space-between;align-items:center}
+  .topbar summary::-webkit-details-marker{display:none}
+  .topbar summary::after{content:"สารบัญ ▾";font-family:var(--f-body);font-size:.85rem;color:var(--accent);border:1px solid var(--line);padding:2px 10px;border-radius:99px}
+  .topbar details[open] summary::after{content:"ปิด ▴"}
+  .topbar .toc{margin-top:8px;max-height:65vh;overflow-y:auto}
+}
+
+/* ---------- hero ---------- */
+.hero{padding-block:8px 36px;border-bottom:1px solid var(--line);margin-bottom:12px}
+.hero .kicker{font-size:.82rem;letter-spacing:.08em;color:var(--muted)}
+.hero h1{font-size:clamp(1.9rem,4.4vw,2.9rem);margin-top:6px}
+.hero p.lede{max-width:62ch;color:var(--muted);margin-top:12px}
+.howto{display:flex;flex-wrap:wrap;gap:8px 18px;margin-top:16px;font-size:.88rem;color:var(--muted)}
+.howto span{display:inline-flex;gap:6px;align-items:center}
+.key{display:inline-block;width:12px;height:12px;border-radius:3px}
+
+.map{display:grid;grid-template-columns:repeat(auto-fill,minmax(205px,1fr));gap:10px;margin-top:26px}
+.map a{display:grid;gap:2px;padding:14px 14px 12px;border-radius:var(--r);background:var(--surface);border:1px solid var(--line);text-decoration:none;color:var(--ink);transition:border-color .15s, transform .15s}
+.map a:hover{border-color:var(--ch,var(--accent));transform:translateY(-1px)}
+.map .n{font-family:var(--f-display);font-size:.8rem;color:var(--ch,var(--accent));letter-spacing:.04em}
+.map .t{font-family:var(--f-display);font-size:1.05rem;line-height:1.35}
+.map .d{font-size:.82rem;color:var(--muted);line-height:1.5}
+
+/* ---------- chapter ---------- */
+.chapter{padding-block:44px 8px;border-bottom:1px solid var(--line);scroll-margin-top:12px}
+@media (max-width:900px){.chapter{scroll-margin-top:64px}}
+.ch-head{display:grid;grid-template-columns:auto 1fr;gap:6px 18px;align-items:end;margin-bottom:22px}
+.ch-num{font-family:var(--f-display);font-size:3.4rem;line-height:.9;color:var(--ch);font-variant-numeric:tabular-nums}
+.ch-head .lbl{font-size:.8rem;letter-spacing:.08em;color:var(--muted)}
+.ch-head h2{font-size:clamp(1.45rem,3vw,2rem)}
+.tldr{grid-column:1/-1;margin-top:10px;padding:14px 16px;border-radius:var(--r);background:color-mix(in srgb,var(--ch) 10%,var(--surface));border:1px solid color-mix(in srgb,var(--ch) 30%,var(--line));max-width:75ch}
+.tldr b{font-family:var(--f-display);font-weight:500;color:var(--ch)}
+h3{font-size:1.25rem;margin:38px 0 12px;display:flex;gap:10px;align-items:baseline}
+h3 .sec{font-family:var(--f-body);font-size:.82rem;color:var(--ch);font-weight:600;font-variant-numeric:tabular-nums;flex:none}
+h4{font-size:1.02rem;margin:22px 0 8px}
+.prose{max-width:70ch;display:grid;gap:10px}
+.prose ul,.prose ol{margin:0;padding-left:1.3em}
+.cap{font-size:.84rem;color:var(--muted);margin-top:8px}
+.memo{margin-top:14px;max-width:70ch;padding:10px 14px;border-left:3px solid var(--ch);background:var(--surface);border-radius:0 8px 8px 0;font-size:.95rem}
+.memo b{color:var(--ch)}
+.note{margin-top:12px;max-width:72ch;padding:10px 14px;border:1px dashed var(--line);border-radius:8px;font-size:.88rem;color:var(--muted)}
+.note b{color:var(--ink)}
+.backtop{display:inline-block;margin-top:28px;font-size:.85rem;color:var(--muted);text-decoration:none}
+.backtop:hover{color:var(--accent)}
+
+/* ---------- diagram: shared ---------- */
+.fig{margin-top:14px;padding:18px;border-radius:var(--r);background:var(--surface);border:1px solid var(--line);overflow-x:auto}
+.fig-t{font-size:.78rem;letter-spacing:.06em;color:var(--muted);margin-bottom:12px}
+.pill{display:inline-block;font-size:.78rem;padding:1px 9px;border-radius:99px;background:color-mix(in srgb,var(--ch) 14%,var(--surface));color:var(--ch);font-weight:600;white-space:nowrap}
+
+/* flow */
+.flow{display:flex;flex-wrap:wrap;align-items:stretch;gap:8px}
+.flow .node{flex:1 1 130px;min-width:0;padding:12px;border-radius:9px;background:color-mix(in srgb,var(--ch) 9%,var(--surface));border:1px solid color-mix(in srgb,var(--ch) 32%,var(--line));font-size:.92rem;line-height:1.5}
+.flow .node b{display:block;font-family:var(--f-display);font-weight:500;color:var(--ink)}
+.flow .node small{color:var(--muted)}
+.flow .arr{flex:none;align-self:center;color:var(--ch);font-size:1.3rem;line-height:1}
+.flow .node.hot{background:var(--ch);border-color:var(--ch);color:var(--surface)}
+.flow .node.hot b,.flow .node.hot small{color:var(--surface)}
+@media (max-width:620px){.flow{flex-direction:column}.flow .arr{transform:rotate(90deg);align-self:center}}
+
+/* tree */
+.tree{display:grid;justify-items:center;gap:0;min-width:540px}
+.tree .root{padding:10px 18px;border-radius:9px;background:var(--ch);color:var(--surface);font-family:var(--f-display);text-align:center}
+.tree .stem{width:2px;height:16px;background:var(--line)}
+.tree .kids{display:grid;grid-auto-flow:column;grid-auto-columns:1fr;gap:14px;width:100%;position:relative;padding-top:16px}
+.tree .kids::before{content:"";position:absolute;top:0;left:var(--edge,16%);right:var(--edge,16%);height:2px;background:var(--line)}
+.tree .kid{position:relative;display:grid;gap:8px;align-content:start}
+.tree .kid::before{content:"";position:absolute;top:-16px;left:50%;width:2px;height:16px;background:var(--line)}
+.tree .box{padding:10px 12px;border-radius:9px;border:1px solid color-mix(in srgb,var(--ch) 35%,var(--line));background:color-mix(in srgb,var(--ch) 8%,var(--surface));text-align:center;font-size:.92rem;line-height:1.45}
+.tree .box b{font-family:var(--f-display);font-weight:500;display:block}
+.tree .sub{display:grid;gap:6px}
+.tree .sub div{font-size:.86rem;padding:6px 10px;border-radius:7px;background:var(--surface2);text-align:center;line-height:1.45}
+
+/* mind map */
+.mind{display:grid;grid-template-columns:1fr auto 1fr;gap:14px;align-items:center}
+.mind .center{grid-column:2;grid-row:1/span 3;width:150px;height:150px;border-radius:50%;display:grid;place-items:center;text-align:center;padding:14px;background:var(--ch);color:var(--surface);font-family:var(--f-display);font-size:1.02rem;line-height:1.35}
+.mind .br{padding:10px 12px;border-radius:9px;background:var(--surface2);font-size:.9rem;line-height:1.5;position:relative}
+.mind .br b{font-family:var(--f-display);font-weight:500;color:var(--ch);display:block}
+.mind .l{grid-column:1}.mind .r{grid-column:3}
+@media (max-width:700px){.mind{grid-template-columns:1fr}.mind .center{grid-column:1;grid-row:auto;justify-self:center;width:130px;height:130px}.mind .l,.mind .r{grid-column:1}}
+
+/* tables */
+.tbl{overflow-x:auto;margin-top:14px;border:1px solid var(--line);border-radius:var(--r);background:var(--surface)}
+table{border-collapse:collapse;width:100%;font-size:.92rem;line-height:1.55}
+th,td{padding:10px 12px;text-align:left;vertical-align:top;border-bottom:1px solid var(--line)}
+th{font-family:var(--f-display);font-weight:500;background:color-mix(in srgb,var(--ch) 10%,var(--surface));white-space:nowrap}
+tr:last-child td{border-bottom:0}
+td:first-child{font-weight:600}
+td.num,th.num{font-variant-numeric:tabular-nums;white-space:nowrap}
+
+/* card grid */
+.cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:10px;margin-top:14px}
+.card{padding:13px 14px;border-radius:var(--r);background:var(--surface);border:1px solid var(--line);font-size:.92rem;line-height:1.55;min-width:0}
+.card b{display:block;font-family:var(--f-display);font-weight:500;font-size:1rem;margin-bottom:2px}
+.card .i{font-family:var(--f-display);color:var(--ch);font-size:.85rem}
+
+/* timeline (horizontal stages) */
+.stages{display:grid;grid-template-columns:repeat(var(--n,4),minmax(0,1fr));gap:0;min-width:calc(var(--n,4) * 128px);position:relative}
+.stage{position:relative;padding:34px 10px 0;font-size:.88rem;line-height:1.5}
+.stage::before{content:"";position:absolute;top:13px;left:0;right:0;height:3px;background:color-mix(in srgb,var(--ch) 35%,var(--line))}
+.stage::after{content:"";position:absolute;top:6px;left:10px;width:17px;height:17px;border-radius:50%;background:var(--surface);border:3px solid var(--ch)}
+.stage .age{font-variant-numeric:tabular-nums;font-weight:700;color:var(--ch);font-size:.82rem}
+.stage b{display:block;font-family:var(--f-display);font-weight:500;font-size:.95rem;line-height:1.35;margin:2px 0 4px}
+.stage p{color:var(--muted)}
+
+/* vertical timeline */
+.vline{display:grid;gap:0;margin-top:4px}
+.vline .ev{display:grid;grid-template-columns:86px 1fr;gap:14px;position:relative;padding-bottom:16px}
+.vline .ev::before{content:"";position:absolute;left:92px;top:8px;bottom:-8px;width:2px;background:var(--line)}
+.vline .ev:last-child::before{display:none}
+.vline .yr{font-family:var(--f-display);color:var(--ch);text-align:right;font-variant-numeric:tabular-nums}
+.vline .tx{position:relative;padding-left:16px}
+.vline .tx::before{content:"";position:absolute;left:-12px;top:8px;width:12px;height:12px;border-radius:50%;background:var(--ch)}
+
+/* staircase */
+.stairs{display:grid;grid-template-columns:repeat(var(--n,6),minmax(0,1fr));align-items:end;gap:6px;min-width:calc(var(--n,6) * 110px)}
+.step{border-radius:8px 8px 0 0;padding:10px;font-size:.84rem;line-height:1.45;background:color-mix(in srgb,var(--ch) calc(var(--k) * 1%),var(--surface));border:1px solid color-mix(in srgb,var(--ch) 40%,var(--line));border-bottom:0}
+.step b{display:block;font-family:var(--f-display);font-weight:500;font-size:.9rem}
+.step .age{font-size:.76rem;color:var(--muted)}
+.lvl{display:grid;grid-template-columns:repeat(var(--n,6),minmax(0,1fr));gap:6px;min-width:calc(var(--n,6) * 110px);margin-top:6px}
+.lvl div{text-align:center;font-size:.8rem;padding:5px;border-radius:6px;background:var(--surface2);color:var(--muted)}
+
+/* pyramid */
+.pyr{display:grid;justify-items:center;gap:4px;min-width:320px}
+.pyr div{text-align:center;padding:10px 8px;color:var(--surface);font-size:.9rem;line-height:1.4;clip-path:polygon(7% 0,93% 0,100% 100%,0 100%)}
+.pyr div b{display:block;font-family:var(--f-display);font-weight:500}
+
+/* versus */
+.vs{display:grid;grid-template-columns:1fr auto 1fr;gap:12px;align-items:stretch}
+.vs .side{padding:14px;border-radius:var(--r);border:1px solid var(--line);background:var(--surface);font-size:.92rem;line-height:1.6;min-width:0}
+.vs .side h4{margin:0 0 6px;color:var(--ch)}
+.vs .side.alt h4{color:var(--c4)}
+.vs .side ul{margin:0;padding-left:1.1em}
+.vs .mid{align-self:center;font-family:var(--f-display);color:var(--muted)}
+@media (max-width:620px){.vs{grid-template-columns:1fr}.vs .mid{justify-self:center}}
+
+/* formula */
+.formula{display:flex;flex-wrap:wrap;gap:10px;align-items:center;font-family:var(--f-display);font-size:1.05rem}
+.formula .tk{padding:8px 14px;border-radius:9px;background:color-mix(in srgb,var(--ch) 12%,var(--surface));border:1px solid color-mix(in srgb,var(--ch) 35%,var(--line))}
+.formula .op{color:var(--muted)}
+
+/* svg text */
+svg{display:block;max-width:100%;height:auto}
+svg text{font-family:var(--f-body);fill:var(--ink)}
+svg .mut{fill:var(--muted)}
+svg .acc{fill:var(--ch)}
+svg .stk{stroke:var(--line)}
+.two{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:14px;margin-top:14px}
+.two>.fig{margin-top:0}
+
+
+/* theme switch */
+.theme{display:inline-flex;gap:2px;padding:3px;border-radius:99px;background:var(--surface2);border:1px solid var(--line)}
+.theme button{font:inherit;font-size:.82rem;line-height:1.2;border:0;background:transparent;color:var(--muted);padding:5px 11px;border-radius:99px;cursor:pointer;white-space:nowrap}
+.theme button:hover{color:var(--ink)}
+.theme button[aria-pressed="true"]{background:var(--surface);color:var(--ink);box-shadow:0 1px 2px color-mix(in srgb,var(--ink) 18%,transparent)}
+.rail .theme{margin:0 0 18px}
+.topbar-row{display:flex;align-items:flex-start;gap:10px}
+.topbar-row details{flex:1;min-width:0}
+.topbar-row .theme{margin-top:8px;flex:none}
+.topbar-row .theme button{padding:4px 10px;font-size:.95rem}
+.topbar summary::after{white-space:nowrap}
+.topbar summary{gap:10px}
+.foot{padding-block:36px 10px;color:var(--muted);font-size:.85rem;max-width:70ch}
+</style>
+<style>html{color-scheme:light}body{margin:0}img{max-width:100%}[hidden]{display:none!important}</style>
+</head>
+<body>
+
+<script>try{var t=localStorage.getItem("psy-theme");if(t==="light"||t==="dark")document.documentElement.setAttribute("data-theme",t);}catch(e){}</script>
+
+<div class="topbar"><div class="topbar-row">
+  <details id="mtoc">
+    <summary>จิตวิทยาเบื้องต้น</summary>
+    <ul class="toc"><li><a href="#ch1"><b>01</b><span>ความรู้เบื้องต้นเกี่ยวกับจิตวิทยา</span></a></li><li><a href="#ch2"><b>02</b><span>พื้นฐานทางชีววิทยาของพฤติกรรม</span></a></li><li><a href="#ch3"><b>03</b><span>ความแตกต่างระหว่างบุคคล</span></a></li><li><a href="#ch4"><b>04</b><span>พัฒนาการของมนุษย์</span></a></li><li><a href="#ch5"><b>05</b><span>การสัมผัสและการรับรู้</span></a></li><li><a href="#ch6"><b>06</b><span>การเรียนรู้</span></a></li><li><a href="#ch7"><b>07</b><span>แรงจูงใจ</span></a></li><li><a href="#ch8"><b>08</b><span>อารมณ์</span></a></li><li><a href="#ch9"><b>09</b><span>บุคลิกภาพ</span></a></li><li><a href="#ch10"><b>10</b><span>ความเข้าใจตนเองและผู้อื่น</span></a></li><li><a href="#ch11"><b>11</b><span>การเห็นคุณค่าในตนเอง</span></a></li></ul>
+  </details>
+  <div class="theme" role="group" aria-label="โหมดการแสดงผล"><button type="button" data-mode="light" aria-pressed="false" aria-label="โหมดกลางวัน" title="โหมดกลางวัน">☀</button><button type="button" data-mode="dark" aria-pressed="false" aria-label="โหมดกลางคืน" title="โหมดกลางคืน">☾</button></div>
+</div></div>
+
+<div class="shell">
+  <nav class="rail" aria-label="สารบัญ">
+    <div class="brand">สรุปจิตวิทยาเบื้องต้น<small>11 บท · ฉบับอ่านง่ายพร้อมแผนผัง</small></div>
+    <div class="theme" role="group" aria-label="โหมดการแสดงผล"><button type="button" data-mode="light" aria-pressed="false" aria-label="โหมดกลางวัน" title="โหมดกลางวัน" style="font-size:.95rem;padding:4px 12px">☀</button><button type="button" data-mode="dark" aria-pressed="false" aria-label="โหมดกลางคืน" title="โหมดกลางคืน" style="font-size:.95rem;padding:4px 12px">☾</button></div>
+    <ul class="toc"><li><a href="#ch1"><b>01</b><span>ความรู้เบื้องต้นเกี่ยวกับจิตวิทยา</span></a></li><li><a href="#ch2"><b>02</b><span>พื้นฐานทางชีววิทยาของพฤติกรรม</span></a></li><li><a href="#ch3"><b>03</b><span>ความแตกต่างระหว่างบุคคล</span></a></li><li><a href="#ch4"><b>04</b><span>พัฒนาการของมนุษย์</span></a></li><li><a href="#ch5"><b>05</b><span>การสัมผัสและการรับรู้</span></a></li><li><a href="#ch6"><b>06</b><span>การเรียนรู้</span></a></li><li><a href="#ch7"><b>07</b><span>แรงจูงใจ</span></a></li><li><a href="#ch8"><b>08</b><span>อารมณ์</span></a></li><li><a href="#ch9"><b>09</b><span>บุคลิกภาพ</span></a></li><li><a href="#ch10"><b>10</b><span>ความเข้าใจตนเองและผู้อื่น</span></a></li><li><a href="#ch11"><b>11</b><span>การเห็นคุณค่าในตนเอง</span></a></li></ul>
+  </nav>
+
+<main>
+  <header class="hero" id="top">
+    <div class="kicker">สรุปบทเรียน · จิตวิทยาเบื้องต้น</div>
+    <h1>จิตวิทยาเบื้องต้น บทที่ 1–11 ในแผนผังเดียว</h1>
+    <p class="lede">สรุปจากเอกสารประกอบการเรียนทั้ง 11 บท เรียงตามลำดับเดิม แต่ละบทเริ่มด้วยใจความสำคัญในย่อหน้าเดียว ตามด้วยแผนผัง ตารางเปรียบเทียบ และเส้นเวลา เพื่อให้เห็นภาพรวมก่อนลงรายละเอียด คลิกการ์ดด้านล่างหรือสารบัญเพื่อไปยังบทที่ต้องการ</p>
+    <div class="howto">
+      <span><span class="key" style="background:var(--accent)"></span>กล่อง “ใจความสำคัญ” อ่านก่อนเสมอ</span>
+      <span><span class="key" style="border:2px solid var(--muted)"></span>“เคล็ดจำ” ช่วยทบทวนก่อนสอบ</span>
+      <span><span class="key" style="border:1px dashed var(--muted)"></span>“หมายเหตุ” จุดที่ควรระวัง</span>
+    </div>
+    <nav class="map" aria-label="สารบัญแบบการ์ด"><a href="#ch1" style="--ch:var(--c1)"><span class="n">บทที่ 1</span><span class="t">ความรู้เบื้องต้นเกี่ยวกับจิตวิทยา</span><span class="d">ความหมาย ประวัติ วิธีศึกษา และ 7 แนวคิด</span></a><a href="#ch2" style="--ch:var(--c2)"><span class="n">บทที่ 2</span><span class="t">พื้นฐานทางชีววิทยาของพฤติกรรม</span><span class="d">กล้ามเนื้อ ต่อมไร้ท่อ สมอง ระบบประสาท</span></a><a href="#ch3" style="--ch:var(--c3)"><span class="n">บทที่ 3</span><span class="t">ความแตกต่างระหว่างบุคคล</span><span class="d">พันธุกรรม สิ่งแวดล้อม IQ และแบบทดสอบ</span></a><a href="#ch4" style="--ch:var(--c4)"><span class="n">บทที่ 4</span><span class="t">พัฒนาการของมนุษย์</span><span class="d">เพียเจต์ ฟรอยด์ อีริคสัน โคลเบิร์ก</span></a><a href="#ch5" style="--ch:var(--c5)"><span class="n">บทที่ 5</span><span class="t">การสัมผัสและการรับรู้</span><span class="d">ประสาทสัมผัส 7 อย่าง เกสตัลท์ ภาพลวงตา</span></a><a href="#ch6" style="--ch:var(--c6)"><span class="n">บทที่ 6</span><span class="t">การเรียนรู้</span><span class="d">ธอร์นไดค์ พาฟลอฟ สกินเนอร์ การหยั่งเห็น</span></a><a href="#ch7" style="--ch:var(--c1)"><span class="n">บทที่ 7</span><span class="t">แรงจูงใจ</span><span class="d">ความต้องการ แรงขับ พีระมิดมาสโลว์</span></a><a href="#ch8" style="--ch:var(--c4)"><span class="n">บทที่ 8</span><span class="t">อารมณ์</span><span class="d">ทฤษฎีอารมณ์ ความคับข้องใจ ความขัดแย้ง</span></a><a href="#ch9" style="--ch:var(--c5)"><span class="n">บทที่ 9</span><span class="t">บุคลิกภาพ</span><span class="d">7 ทฤษฎีบุคลิกภาพ และการวัด</span></a><a href="#ch10" style="--ch:var(--c2)"><span class="n">บทที่ 10</span><span class="t">ความเข้าใจตนเองและผู้อื่น</span><span class="d">ทดสอบความจริง EQ ดี เก่ง สุข</span></a><a href="#ch11" style="--ch:var(--c3)"><span class="n">บทที่ 11</span><span class="t">การเห็นคุณค่าในตนเอง</span><span class="d">Self-esteem องค์ประกอบ และวิธีสร้าง</span></a></nav>
+  </header>
+
+<!-- ================= บทที่ 1 ================= -->
+<section class="chapter" id="ch1" style="--ch:var(--c1)">
+  <div class="ch-head">
+    <div class="ch-num">01</div>
+    <div><div class="lbl">บทที่ 1</div><h2>ความรู้เบื้องต้นเกี่ยวกับจิตวิทยา</h2></div>
+    <div class="tldr"><b>ใจความสำคัญ</b> จิตวิทยาคือศาสตร์ที่ศึกษา “พฤติกรรม” ของมนุษย์และสัตว์ ทั้งที่มองเห็นได้และที่ซ่อนอยู่ภายใน เริ่มเป็นวิทยาศาสตร์เมื่อวุนด์ทตั้งห้องทดลองที่ไลป์ซิก ปี ค.ศ. 1879 ศึกษาได้หลายวิธี (สังเกต สำรวจ ทดสอบ รายกรณี ทดลอง คลินิก) และมีแนวคิดหลัก 7 กลุ่ม ตั้งแต่โครงสร้างของจิตไปจนถึงมนุษยนิยม</div>
+  </div>
+
+  <h3><span class="sec">1.1</span>จิตวิทยาคืออะไร</h3>
+  <div class="fig">
+    <div class="fig-t">ที่มาของคำว่า Psychology</div>
+    <div class="formula">
+      <span class="tk">Psyche<br><small class="en">จิต / วิญญาณ</small></span><span class="op">+</span>
+      <span class="tk">Logos<br><small class="en">การศึกษา / ศาสตร์</small></span><span class="op">=</span>
+      <span class="tk" style="background:var(--ch);color:var(--surface)">Psychology<br><small>การศึกษาเรื่องจิต</small></span>
+    </div>
+  </div>
+  <div class="two">
+    <div class="fig">
+      <div class="fig-t">ศาสตร์ (Science) แบ่งเป็น 2 ประเภท</div>
+      <div class="tree" style="min-width:0"><div class="root">ศาสตร์</div><div class="stem"></div>
+        <div class="kids" style="--edge:25%"><div class="kid"><div class="box"><b>ศาสตร์บริสุทธิ์</b><span class="en">Pure science</span></div></div>
+        <div class="kid"><div class="box"><b>ศาสตร์ประยุกต์</b><span class="en">Applied science</span></div></div></div></div>
+    </div>
+    <div class="fig">
+      <div class="fig-t">พฤติกรรม (Behavior) แบ่งเป็น 2 ประเภท</div>
+      <div class="tree" style="min-width:0"><div class="root">พฤติกรรม</div><div class="stem"></div>
+        <div class="kids" style="--edge:25%"><div class="kid"><div class="box"><b>ภายนอก</b><span class="en">Overt</span><br><small>มองเห็นได้ เช่น เดิน พูด</small></div></div>
+        <div class="kid"><div class="box"><b>ภายใน</b><span class="en">Covert</span><br><small>ซ่อนไว้ เช่น คิด รู้สึก</small></div></div></div></div>
+    </div>
+  </div>
+
+  <h3><span class="sec">1.2</span>ความเป็นมาและวัตถุประสงค์</h3>
+  <div class="fig">
+    <div class="fig-t">เส้นเวลา: จิตวิทยากลายเป็นวิทยาศาสตร์</div>
+    <div class="vline">
+      <div class="ev"><div class="yr">1879</div><div class="tx"><b>วิลเฮล์ม วุนด์ท</b> (Wilhelm Wundt) เปิดห้องทดลองจิตวิทยาแห่งแรกที่เมืองไลป์ซิก เยอรมนี เน้นศึกษาประสาทสัมผัสโดยเฉพาะการเห็น ได้รับยกย่องเป็น <b>บิดาแห่งจิตวิทยาการทดลอง</b></div></div>
+      <div class="ev"><div class="yr">ยุคเดียวกัน</div><div class="tx"><b>เอบบิงเฮาส์</b> (Ebbinghaus) ทดลองเรื่องความจำ · <b>เซอร์ฟรานซิส กอลตัน</b> (อังกฤษ) ศึกษาความแตกต่างระหว่างบุคคล</div></div>
+      <div class="ev"><div class="yr">1883</div><div class="tx"><b>สแตนลีย์ ฮอลล์</b> (Stanley Hall) สร้างห้องทดลองจิตวิทยาแห่งแรกในอเมริกา</div></div>
+      <div class="ev"><div class="yr">1891</div><div class="tx"><b>วิลเลียม เจมส์</b> (William James) จัดห้องแสดงการทดลองที่ฮาร์วาร์ด</div></div>
+    </div>
+  </div>
+  <div class="memo"><b>วัตถุประสงค์ของการเรียน</b> (1) เข้าใจพฤติกรรมและธรรมชาติของมนุษย์ (2) รู้จักผู้อื่นในฐานะเพื่อนมนุษย์ เข้าใจและยอมรับผู้อื่นมากขึ้น</div>
+
+  <h3><span class="sec">1.3</span>วิธีการศึกษาทางจิตวิทยา 6 วิธี</h3>
+  <div class="cards">
+    <div class="card"><span class="i">01</span><b>การสังเกต</b><span class="en">Observation</span><br>ใช้ประสาทสัมผัสดูพฤติกรรมอย่างมีเหตุผลและมีแผน</div>
+    <div class="card"><span class="i">02</span><b>การสำรวจ</b><span class="en">Survey</span><br>เก็บข้อมูลเจตคติ ความคิดเห็นจากกลุ่มตัวอย่าง ด้วยแบบสอบถามและการสัมภาษณ์</div>
+    <div class="card"><span class="i">03</span><b>การทดสอบ</b><span class="en">Test</span><br>ให้สิ่งเร้า (แบบทดสอบ) แล้ววัดการตอบสนอง แบบทดสอบที่ดีต้องมี <b style="display:inline">ความเที่ยงตรง (Validity)</b> และ <b style="display:inline">ความเชื่อมั่น (Reliability)</b></div>
+    <div class="card"><span class="i">04</span><b>การศึกษารายกรณี</b><span class="en">Case study</span><br>ศึกษาประวัติรายบุคคล นิยมใช้กับผู้มีปัญหาอารมณ์หรือความประพฤติ</div>
+    <div class="card"><span class="i">05</span><b>การทดลอง</b><span class="en">Experiment</span><br>สร้างสถานการณ์และควบคุมตัวแปร แบ่งเป็น <b style="display:inline">กลุ่มทดลอง</b> กับ <b style="display:inline">กลุ่มควบคุม</b></div>
+    <div class="card"><span class="i">06</span><b>วิธีแบบคลินิก</b><span class="en">Clinical method</span><br>ใช้กับผู้ป่วยทางจิต ศึกษาทุกด้าน ทั้งบุคลิกภาพ การเรียนรู้ การรับรู้ อารมณ์</div>
+  </div>
+
+  <h3><span class="sec">1.4</span>แนวความคิดของนักจิตวิทยา 7 กลุ่ม</h3>
+  <div class="tbl"><table>
+    <thead><tr><th>กลุ่ม</th><th>บุคคลสำคัญ</th><th>มองว่า “จิต” คือ…</th><th>วิธีศึกษา / คำสำคัญ</th></tr></thead>
+    <tbody>
+      <tr><td>1. โครงสร้างของจิต<br><span class="en">Structuralism</span></td><td>วุนด์ท, ทิชเชเนอร์</td><td>เหมือนสารประกอบเคมี ประกอบด้วย “จิตธาตุ” ได้แก่ ความรู้สึก การสัมผัส (+ มโนภาพ โดยทิชเชเนอร์)</td><td>การตรวจวิเคราะห์จิต (Introspection) ให้ผู้ถูกทดลองรายงานประสบการณ์ภายในของตน</td></tr>
+      <tr><td>2. การหน้าที่ของจิต<br><span class="en">Functionalism</span></td><td>วิลเลียม เจมส์, จอห์น ดิวอี้</td><td>กระบวนการที่ช่วยให้ร่างกายปรับตัวเข้ากับสิ่งแวดล้อม ถามว่าจิต “ทำงานอย่างไร เพื่ออะไร”</td><td>สังเกต บันทึกพฤติกรรม และตรวจวิเคราะห์จิต</td></tr>
+      <tr><td>3. จิตวิเคราะห์<br><span class="en">Psychoanalysis</span></td><td>ซิกมันด์ ฟรอยด์</td><td>พลังงานจิตที่คงที่ ควบคุมการกระทำทั้งหมด จิตมี 3 ระดับเหมือนภูเขาน้ำแข็ง</td><td>การระบายความในใจอย่างเสรี (Free association)</td></tr>
+      <tr><td>4. เกสตัลท์<br><span class="en">Gestalt</span></td><td>แวร์ไทเมอร์, คอฟฟ์กา, เคอเลอร์</td><td>“ส่วนรวมสำคัญกว่าผลรวมของส่วนย่อย” เรียกอีกชื่อว่าทฤษฎีสนาม (Field theory)</td><td>มองประสบการณ์เหมือนสนามแม่เหล็ก แตะจุดหนึ่งกระทบทั้งหมด</td></tr>
+      <tr><td>5. พฤติกรรมนิยม<br><span class="en">Behaviorism</span></td><td>จอห์น บี. วัตสัน</td><td>พฤติกรรมเกิดจากความสัมพันธ์ของสิ่งเร้า (S) กับการตอบสนอง (R)</td><td>ศึกษา S → R ที่สังเกตได้</td></tr>
+      <tr><td>6. การรู้คิด<br><span class="en">Cognitive</span></td><td>เคอเลอร์, โทลแมน, เพียเจต์</td><td>กระบวนการภายใน เช่น การคิด ภาษา การแก้ปัญหา ความคิดสร้างสรรค์</td><td>ศึกษาทางปัญญาและการรู้คิด</td></tr>
+      <tr><td>7. มนุษยนิยม<br><span class="en">Humanism</span></td><td>มาสโลว์, คาร์ล โรเจอร์ส</td><td>มนุษย์ทั้งคนมีศักยภาพ ต้องการสร้างสรรค์ มีศักดิ์ศรี และเห็นคุณค่าในตนเอง</td><td>เน้นศักยภาพและคุณค่าของบุคคล</td></tr>
+    </tbody>
+  </table></div>
+
+  <div class="two">
+    <div class="fig">
+      <div class="fig-t">ฟรอยด์: จิต 3 ระดับ เปรียบเหมือนภูเขาน้ำแข็ง</div>
+      <svg viewBox="0 0 360 250" role="img" aria-label="ภูเขาน้ำแข็งแสดงจิตสำนึก จิตกึ่งสำนึก และจิตใต้สำนึก">
+        <rect style="fill:color-mix(in srgb, var(--c1) 12%, var(--surface))" x="0" y="70" width="360" height="180"/>
+        <line style="stroke:var(--c1)" x1="0" y1="70" x2="360" y2="70" stroke-width="2" stroke-dasharray="6 4"/>
+        <polygon style="fill:var(--surface);stroke:var(--c1)" points="130,70 165,18 200,40 225,70" stroke-width="2"/>
+        <polygon style="fill:color-mix(in srgb, var(--c1) 30%, var(--surface));stroke:var(--c1)" points="130,70 225,70 250,120 105,120" stroke-width="2"/>
+        <polygon style="fill:color-mix(in srgb, var(--c1) 55%, var(--surface));stroke:var(--c1)" points="105,120 250,120 290,235 70,235" stroke-width="2"/>
+        <text x="236" y="40" font-size="13">จิตสำนึก</text><text x="236" y="56" font-size="11" class="mut">Conscious · รู้ตัว</text>
+        <text x="262" y="92" font-size="13">จิตกึ่งสำนึก</text><text x="262" y="108" font-size="11" class="mut">Subconscious</text>
+        <text x="296" y="170" font-size="13">จิตใต้</text><text x="296" y="186" font-size="13">สำนึก</text><text x="296" y="202" font-size="11" class="mut">Unconscious</text>
+        <text x="8" y="64" font-size="11" class="mut">ผิวน้ำ</text>
+      </svg>
+      <p class="cap">ส่วนที่จมใต้น้ำใหญ่ที่สุด คือความปรารถนาที่เราระลึกไม่ได้ แต่ขับเคลื่อนพฤติกรรม</p>
+    </div>
+    <div class="fig">
+      <div class="fig-t">ฟรอยด์: โครงสร้างบุคลิกภาพ 3 ส่วน</div>
+      <div class="flow" style="flex-direction:column">
+        <div class="node"><b>Id · อิด</b>ส่วนที่ยังไม่ขัดเกลา ต้องการความพอใจทันที</div>
+        <div class="node hot"><b>Ego · อีโก้</b>ตัวตัดสินใจ ทำงานตามหลักความเป็นจริง</div>
+        <div class="node"><b>Superego · ซูเปอร์อีโก้</b>ได้จากการเรียนรู้ คิดเรื่องผิดชอบชั่วดี</div>
+      </div>
+      <p class="cap">อีโก้อยู่ตรงกลาง คอยประนีประนอมระหว่างความอยาก (อิด) กับศีลธรรม (ซูเปอร์อีโก้)</p>
+    </div>
+  </div>
+
+  <h4>สาขาของจิตวิทยา</h4>
+  <div class="howto" style="margin-top:4px">
+    <span class="pill">สังคม</span><span class="pill">องค์การ</span><span class="pill">อปกติ</span><span class="pill">พัฒนาการ</span><span class="pill">อุตสาหกรรม</span><span class="pill">ประยุกต์</span><span class="pill">การศึกษา</span><span class="pill">ความแตกต่างระหว่างบุคคล</span><span class="pill">การทดลอง</span><span class="pill">คลินิก</span>
+  </div>
+  <div class="memo"><b>เคล็ดจำ 7 กลุ่ม:</b> “<b>โครง</b>สร้าง → <b>หน้าที่</b> → <b>จิตวิเคราะห์</b> → <b>เกสตัลท์</b> → <b>พฤติกรรม</b> → <b>รู้คิด</b> → <b>มนุษย์</b>” เรียงจากถามว่าจิตประกอบด้วยอะไร ไปจนถึงถามว่ามนุษย์เติบโตเต็มศักยภาพได้อย่างไร</div>
+  <a class="backtop" href="#top">↑ กลับไปสารบัญ</a>
+</section>
+
+<!-- ================= บทที่ 2 ================= -->
+<section class="chapter" id="ch2" style="--ch:var(--c2)">
+  <div class="ch-head">
+    <div class="ch-num">02</div>
+    <div><div class="lbl">บทที่ 2</div><h2>พื้นฐานทางชีววิทยาของพฤติกรรม</h2></div>
+    <div class="tldr"><b>ใจความสำคัญ</b> พฤติกรรมเกิดจากการทำงานร่วมกันของ 3 ระบบ คือ <b>กล้ามเนื้อ ต่อม และประสาท</b> ร่างกายรับสิ่งเร้าผ่านตัวรับ (Receptor) ส่งต่อทางระบบประสาท แล้วให้ตัวตอบสนอง (Effector) ทำงาน ต่อมไร้ท่อหลั่งฮอร์โมนที่มีผลต่อร่างกายและอารมณ์ ส่วนสมองแบ่งเป็นส่วนหน้า กลาง หลัง แต่ละส่วนมีหน้าที่เฉพาะ</div>
+  </div>
+
+  <h3><span class="sec">2.1–2.2</span>กลไกการเกิดพฤติกรรม</h3>
+  <div class="fig">
+    <div class="fig-t">จากสิ่งเร้าสู่พฤติกรรม: 3 กลไกพื้นฐาน</div>
+    <div class="flow">
+      <div class="node"><b>สิ่งเร้า</b><small>แสง เสียง ความร้อน</small></div><div class="arr">→</div>
+      <div class="node"><b>① ตัวรับ</b><small>Receptors · อวัยวะรับสัมผัส</small></div><div class="arr">→</div>
+      <div class="node hot"><b>② การเชื่อมโยง</b><small>ระบบประสาทส่งและแปลข้อมูล</small></div><div class="arr">→</div>
+      <div class="node"><b>③ ตัวตอบสนอง</b><small>Effectors · กล้ามเนื้อและต่อม</small></div>
+    </div>
+    <p class="cap">การตอบสนอง (Effector) มี 3 แบบ: แบบปกติ · แบบปฏิกิริยาสะท้อน (Reflex) · แบบอัตโนมัติ</p>
+  </div>
+
+  <h3><span class="sec">2.3</span>กล้ามเนื้อ 3 ชนิด</h3>
+  <div class="cards">
+    <div class="card"><b>กล้ามเนื้อลาย</b>เกาะกระดูก อยู่ใต้อำนาจจิตใจ เช่น แขน ขา</div>
+    <div class="card"><b>กล้ามเนื้อเรียบ</b>อวัยวะภายใน ทำงานนอกอำนาจจิตใจ เช่น กระเพาะ ลำไส้</div>
+    <div class="card"><b>กล้ามเนื้อหัวใจ</b>พบที่หัวใจเท่านั้น ทำงานต่อเนื่องนอกอำนาจจิตใจ</div>
+  </div>
+
+  <h3><span class="sec">2.4</span>ต่อมในร่างกาย</h3>
+  <div class="vs">
+    <div class="side"><h4>ต่อมมีท่อ</h4>ส่งสารออกทางท่อ เช่น ต่อมเหงื่อ ต่อมน้ำตา ต่อมน้ำลาย</div>
+    <div class="mid">vs</div>
+    <div class="side alt"><h4>ต่อมไร้ท่อ</h4>หลั่ง “ฮอร์โมน” เข้าสู่กระแสเลือดโดยตรง มีผลต่อการเติบโต อารมณ์ และพฤติกรรม</div>
+  </div>
+  <div class="tbl"><table>
+    <thead><tr><th>ต่อมไร้ท่อ</th><th>ฮอร์โมนสำคัญ</th><th>หน้าที่ / ผลเมื่อผิดปกติ</th></tr></thead>
+    <tbody>
+      <tr><td>ต่อมใต้สมอง (Pituitary)<br><span class="en">“Master gland”</span></td><td>โกรทฮอร์โมน (Growth hormone)</td><td>มากเกิน → ตัวใหญ่ผิดปกติ (สูงได้ถึง 9 ฟุต) · น้อยเกิน → แคระแกร็น</td></tr>
+      <tr><td>ต่อมไทรอยด์ (Thyroid)</td><td>ไทรอกซิน · ไทโรแคลซิโทนิน</td><td>ไทรอกซินน้อย: เด็กแคระแกร็น ผู้ใหญ่บวมใต้ผิว เชื่องช้า · มาก: คอพอกเป็นพิษ เผาผลาญมาก ผอม · ไทโรแคลซิโทนินป้องกันแคลเซียมในเลือดสูงเกิน</td></tr>
+      <tr><td>ต่อมพาราไทรอยด์</td><td>พาราทอร์โมน</td><td>ควบคุมการเผาผลาญ รักษาระดับแคลเซียมในเลือด</td></tr>
+      <tr><td>ต่อมหมวกไต (Adrenal)</td><td>ชั้นนอก: Adrenal cortex · ชั้นใน: Adrenal medulla</td><td>แบ่งเป็น 2 ส่วน ชั้นนอกและชั้นใน</td></tr>
+      <tr><td>ตับอ่อน (Pancreas)</td><td>อินซูลิน · กลูคากอน</td><td>เป็นทั้งต่อมมีท่อและไร้ท่อ (กลุ่มเซลล์แลงเกอร์ฮานส์) · อินซูลินรักษาระดับน้ำตาล · กลูคากอนเพิ่มกลูโคสในเลือด</td></tr>
+      <tr><td>ต่อมเพศ (Gonads)</td><td>ชาย: แอนโดรเจน เทสโทสเตอโรน · หญิง: เอสโตรเจน โปรเจสเตอโรน</td><td>อัณฑะสร้างอสุจิ · รังไข่สร้างไข่</td></tr>
+      <tr><td>ต่อมไพเนียล (Pineal)</td><td>เมลาโทนิน</td><td>ควบคุมการทำงานของระบบสืบพันธุ์</td></tr>
+    </tbody>
+  </table></div>
+
+  <h3><span class="sec">2.5</span>ระบบประสาท</h3>
+  <div class="fig">
+    <div class="fig-t">เส้นทางกระแสประสาทในเซลล์ประสาท (Neuron)</div>
+    <div class="flow">
+      <div class="node"><b>เดนไดรต์</b><small>Dendrite · รับกระแสเข้า</small></div><div class="arr">→</div>
+      <div class="node"><b>ตัวเซลล์</b><small>Cell body</small></div><div class="arr">→</div>
+      <div class="node"><b>แอกซอน</b><small>Axon · ส่งกระแสออก</small></div><div class="arr">→</div>
+      <div class="node hot"><b>ไซแนปส์</b><small>Synapse · ช่องแคบ ส่งข้ามด้วยสารสื่อประสาท (Neurotransmitter)</small></div><div class="arr">→</div>
+      <div class="node"><b>เซลล์ถัดไป</b></div>
+    </div>
+  </div>
+
+  <div class="fig">
+    <div class="fig-t">แผนผังระบบประสาททั้งหมด</div>
+    <div class="tree" style="min-width:640px">
+      <div class="root">ระบบประสาท</div><div class="stem"></div>
+      <div class="kids" style="--edge:25%">
+        <div class="kid"><div class="box"><b>ส่วนกลาง (CNS)</b></div>
+          <div class="sub"><div>สมอง: ส่วนหน้า · ส่วนกลาง · ส่วนหลัง</div><div>ไขสันหลัง: นำข้อมูล + ปฏิกิริยาสะท้อน (Reflex)</div></div></div>
+        <div class="kid"><div class="box"><b>ส่วนปลาย (PNS)</b></div>
+          <div class="sub"><div><b style="display:inline">โซมาติก</b>: ประสาทรับความรู้สึก + ประสาทสั่งการ</div><div><b style="display:inline">อัตโนมัติ</b>: คุมหัวใจ กล้ามเนื้อเรียบ ต่อม → ซิมพาเทติก / พาราซิมพาเทติก</div></div></div>
+      </div>
+    </div>
+  </div>
+
+  <h4>สมอง 3 ส่วนและหน้าที่</h4>
+  <div class="tbl"><table>
+    <thead><tr><th>ส่วน</th><th>โครงสร้าง</th><th>หน้าที่</th></tr></thead>
+    <tbody>
+      <tr><td rowspan="4">สมองส่วนหน้า<br><span class="en">Forebrain</span></td><td>ซีรีบรัม (สมองใหญ่)</td><td>ซีกซ้าย: ภาษา คำนวณ เหตุผล อ่านเขียน · ซีกขวา: ศิลปะ ดนตรี จินตนาการ · เชื่อมด้วย Corpus callosum · <b>ซีกซ้ายคุมร่างกายซีกขวา</b> และกลับกัน</td></tr>
+      <tr><td>ทาลามัส</td><td>ถ่ายทอดกระแสประสาทจากอวัยวะรับสัมผัสขึ้นสู่สมอง ประสานเรื่องอารมณ์</td></tr>
+      <tr><td>ไฮโปทาลามัส</td><td>ศูนย์ควบคุมอุณหภูมิ ความหิว ความกระหาย ความดันโลหิต</td></tr>
+      <tr><td>ระบบลิมบิก</td><td>ฮิปโปแคมปัส + อะมิกดาลา: ปรับอารมณ์ การเรียนรู้และความจำ</td></tr>
+      <tr><td>สมองส่วนกลาง<br><span class="en">Midbrain</span></td><td>—</td><td>สถานีเชื่อมไขสันหลังกับสมองส่วนหน้า คุมการเคลื่อนไหวลูกตาและการหลับ</td></tr>
+      <tr><td rowspan="4">สมองส่วนหลัง<br><span class="en">Hindbrain</span></td><td>ซีรีเบลลัม (สมองน้อย)</td><td>การเคลื่อนไหวละเอียดและการทรงตัว เช่น สนเข็ม เต้นรำ ขับรถ</td></tr>
+      <tr><td>เรติคิวลาร์ฟอร์เมชัน</td><td>ทำให้ตื่นจากหลับและมีสติ</td></tr>
+      <tr><td>พอนส์</td><td>เชื่อมสมองส่วนบน-ล่าง คุมกล้ามเนื้อสีหน้าและนิ้วมือ</td></tr>
+      <tr><td>เมดัลลา</td><td>ควบคุมการหายใจ</td></tr>
+    </tbody>
+  </table></div>
+
+  <div class="two">
+    <div class="fig">
+      <div class="fig-t">เปลือกสมอง 4 พู (มองจากด้านซ้าย)</div>
+      <svg viewBox="0 0 360 240" role="img" aria-label="สมองแบ่งเป็นพูหน้า พูข้าง พูขมับ พูท้ายทอย">
+        <path style="fill:var(--surface2);stroke:var(--ink)" d="M60,140 C40,90 80,40 150,32 C220,24 300,50 315,110 C325,150 300,180 260,185 L120,190 C85,190 68,170 60,140Z" stroke-width="1.5"/>
+        <path style="fill:color-mix(in srgb, var(--c1) 35%, var(--surface))" d="M60,140 C40,90 80,40 150,32 L170,31 C160,80 150,110 140,128 C110,132 80,136 60,140Z"/>
+        <path style="fill:color-mix(in srgb, var(--c3) 35%, var(--surface))" d="M170,31 C230,26 290,55 300,100 C270,102 240,104 215,108 C190,112 160,120 140,128 C150,110 160,80 170,31Z"/>
+        <path style="fill:color-mix(in srgb, var(--c5) 35%, var(--surface))" d="M300,100 C312,120 318,140 312,160 C300,180 280,185 260,185 C255,160 245,130 215,108 C240,104 270,102 300,100Z"/>
+        <path style="fill:color-mix(in srgb, var(--c2) 35%, var(--surface))" d="M140,128 C160,120 190,112 215,108 C245,130 255,160 260,185 L120,190 C95,190 80,175 76,160 C100,150 120,138 140,128Z"/>
+        <path style="stroke:var(--ink)" d="M60,140 C40,90 80,40 150,32 C220,24 300,50 315,110 C325,150 300,180 260,185 L120,190 C85,190 68,170 60,140Z" fill="none" stroke-width="1.5"/>
+        <text x="78" y="92" font-size="13">พูหน้า</text><text x="70" y="108" font-size="10.5" class="mut">อารมณ์ ความจำ</text>
+        <text x="190" y="64" font-size="13">พูข้าง</text><text x="178" y="80" font-size="10.5" class="mut">รับความรู้สึก</text>
+        <text x="258" y="138" font-size="13">พูท้ายทอย</text><text x="268" y="154" font-size="10.5" class="mut">การเห็น</text>
+        <text x="150" y="158" font-size="13">พูขมับ</text><text x="140" y="174" font-size="10.5" class="mut">การได้ยิน</text>
+        <text x="10" y="228" font-size="10.5" class="mut">← ด้านหน้า</text><text x="290" y="228" font-size="10.5" class="mut">ด้านหลัง →</text>
+      </svg>
+      <p class="cap">แบ่งด้วยร่อง Central fissure และ Lateral fissure</p>
+    </div>
+    <div class="fig">
+      <div class="fig-t">ระบบประสาทอัตโนมัติ 2 ฝั่งที่ทำงานตรงข้ามกัน</div>
+      <div class="vs" style="grid-template-columns:1fr">
+        <div class="side"><h4>ซิมพาเทติก · “สู้หรือหนี”</h4>เด่นในภาวะเครียด ตกใจ หัวใจเต้นแรง อวัยวะภายในลดการทำงาน เลือดไปรวมที่กล้ามเนื้อลาย</div>
+        <div class="side alt"><h4>พาราซิมพาเทติก · “พักและย่อย”</h4>เด่นเมื่อผ่อนคลาย หลังอาหาร หัวใจเต้นช้าลง เลือดไปเลี้ยงอวัยวะภายใน ย่อยอาหาร สะสมพลังงาน</div>
+      </div>
+    </div>
+  </div>
+  <div class="memo"><b>เคล็ดจำพู 4 พู:</b> “<b>หน้า</b>คิดอารมณ์ <b>ข้าง</b>รู้สึก <b>ขมับ</b>ได้ยิน <b>ท้ายทอย</b>มองเห็น” และสมองซีกหนึ่งคุมร่างกาย <b>ฝั่งตรงข้าม</b> เสมอ</div>
+  <a class="backtop" href="#top">↑ กลับไปสารบัญ</a>
+</section>
+
+<!-- ================= บทที่ 3 ================= -->
+<section class="chapter" id="ch3" style="--ch:var(--c3)">
+  <div class="ch-head">
+    <div class="ch-num">03</div>
+    <div><div class="lbl">บทที่ 3</div><h2>ความแตกต่างระหว่างบุคคล</h2></div>
+    <div class="tldr"><b>ใจความสำคัญ</b> ไม่มีใครเกิดมาเหมือนกันทุกอย่าง สาเหตุมาจาก <b>พันธุกรรม</b> (ยีนบนโครโมโซม 23 คู่) ร่วมกับ <b>สิ่งแวดล้อม</b> ตั้งแต่ก่อนเกิด ขณะเกิด และหลังเกิด พันธุกรรมเป็น “ศักยภาพ” ส่วนสิ่งแวดล้อมกำหนดว่าจะแสดงออกมากน้อยเพียงใด ความแตกต่างวัดได้ด้วยแบบทดสอบหลายชนิด เช่น IQ ความถนัด ความสนใจ และบุคลิกภาพ</div>
+  </div>
+
+  <h3><span class="sec">3.1</span>วิวัฒนาการของการศึกษา</h3>
+  <div class="fig"><div class="vline">
+    <div class="ev"><div class="yr">กรีกโบราณ</div><div class="tx"><b>เพลโต</b> เขียนไว้ใน The Republic ว่าไม่มีใครเกิดมาเหมือนกันทุกอย่าง</div></div>
+    <div class="ev"><div class="yr">ศต. 19</div><div class="tx"><b>เซอร์ฟรานซิส กอลตัน</b> ศึกษาความสัมพันธ์ของพันธุกรรมกับสิ่งแวดล้อม</div></div>
+    <div class="ev"><div class="yr">ศต. 20</div><div class="tx"><b>เจมส์ แมคคีน แคทเทลล์</b> ริเริ่มวัดความแตกต่างและออกแบบทดสอบการปฏิบัติงาน (Performance test)</div></div>
+  </div></div>
+
+  <h3><span class="sec">3.2</span>สาเหตุที่ทำให้บุคคลแตกต่างกัน</h3>
+  <div class="fig">
+    <div class="fig-t">แผนผังความคิด: ทำไมคนเราไม่เหมือนกัน</div>
+    <div class="mind">
+      <div class="center">ความแตกต่าง<br>ระหว่างบุคคล</div>
+      <div class="br l"><b>พันธุกรรม · ยีน</b>ถ่ายทอดผ่านโครโมโซม 23 คู่ (46 แท่ง) ยีนเด่น/ด้อย</div>
+      <div class="br l"><b>ลักษณะที่เห็น / แฝง</b>ฟีโนไทป์ = ที่ปรากฏ · จีโนไทป์ = ที่แฝงไปแสดงรุ่นหลัง</div>
+      <div class="br l"><b>ความผิดปกติทางพันธุกรรม</b>เบาหวาน ลมชัก ฮีโมฟีเลีย ธาลัสซีเมีย ผิวเผือก</div>
+      <div class="br r"><b>ก่อนเกิด</b>สุขภาพกาย-ใจของแม่ อาหาร บุหรี่ เหล้า ยา รังสี Rh อายุแม่</div>
+      <div class="br r"><b>ขณะเกิด</b>ขาดออกซิเจน บาดเจ็บทางระบบประสาท</div>
+      <div class="br r"><b>หลังเกิด</b>ครอบครัว โรงเรียน เพื่อน สื่อมวลชน</div>
+    </div>
+    <p class="cap">ซ้าย = พันธุกรรม · ขวา = สิ่งแวดล้อม · ทั้งสองทำงานร่วมกันเสมอ เช่น เชาวน์ปัญญาและอารมณ์</p>
+  </div>
+
+  <div class="two">
+    <div class="fig">
+      <div class="fig-t">การกำหนดเพศของลูก</div>
+      <svg viewBox="0 0 340 200" role="img" aria-label="ไข่ X ผสมกับอสุจิ X ได้ XX เพศหญิง ผสมกับอสุจิ Y ได้ XY เพศชาย">
+        <circle style="fill:color-mix(in srgb, var(--c4) 25%, var(--surface));stroke:var(--c4)" cx="70" cy="40" r="26" stroke-width="2"/><text x="70" y="46" font-size="18" text-anchor="middle">X</text><text x="70" y="82" font-size="11" text-anchor="middle" class="mut">ไข่ (แม่) มีแต่ X</text>
+        <circle style="fill:color-mix(in srgb, var(--c1) 25%, var(--surface));stroke:var(--c1)" cx="240" cy="40" r="20" stroke-width="2"/><text x="240" y="46" font-size="16" text-anchor="middle">X</text>
+        <circle style="fill:color-mix(in srgb, var(--c1) 25%, var(--surface));stroke:var(--c1)" cx="292" cy="40" r="20" stroke-width="2"/><text x="292" y="46" font-size="16" text-anchor="middle">Y</text>
+        <text x="266" y="82" font-size="11" text-anchor="middle" class="mut">อสุจิ (พ่อ) X หรือ Y</text>
+        <path style="stroke:var(--muted)" d="M90,60 L110,140 M225,58 L120,140" stroke-width="1.5" fill="none"/>
+        <path style="stroke:var(--muted)" d="M95,62 L225,140 M285,60 L240,140" stroke-width="1.5" fill="none" stroke-dasharray="4 3"/>
+        <rect style="fill:color-mix(in srgb, var(--c4) 18%, var(--surface));stroke:var(--c4)" x="70" y="140" width="80" height="44" rx="9"/><text x="110" y="160" font-size="16" text-anchor="middle">XX</text><text x="110" y="177" font-size="11" text-anchor="middle">เพศหญิง</text>
+        <rect style="fill:color-mix(in srgb, var(--c1) 18%, var(--surface));stroke:var(--c1)" x="200" y="140" width="80" height="44" rx="9"/><text x="240" y="160" font-size="16" text-anchor="middle">XY</text><text x="240" y="177" font-size="11" text-anchor="middle">เพศชาย</text>
+      </svg>
+      <p class="cap">ไข่ทุกใบมี X ดังนั้นโครโมโซมจากพ่อ (X หรือ Y) เป็นตัวกำหนดเพศ</p>
+    </div>
+    <div class="fig">
+      <div class="fig-t">ฝาแฝด 2 แบบ</div>
+      <div class="vs" style="grid-template-columns:1fr">
+        <div class="side"><h4>แฝดแท้ · Identical</h4>อสุจิ 1 + ไข่ 1 แล้วแยกเป็น 2 ตัวอ่อน → ยีนเหมือนกันทุกประการ <b>เพศเดียวกันเสมอ</b></div>
+        <div class="side alt"><h4>แฝดเทียม · Fraternal</h4>ไข่ 2 ใบ + อสุจิ 2 ตัว → เหมือนพี่น้องทั่วไป <b>เพศเหมือนหรือต่างก็ได้</b></div>
+      </div>
+    </div>
+  </div>
+
+  <h4>หลักการถ่ายทอดพันธุกรรมของเมนเดล (บิดาแห่งพันธุศาสตร์)</h4>
+  <div class="cards">
+    <div class="card"><span class="i">1</span>ยีนส่งต่อรุ่นลูกหลานโดยคุณสมบัติไม่เปลี่ยน</div>
+    <div class="card"><span class="i">2</span>ยีนมีลักษณะ <b style="display:inline">เด่น</b> และ <b style="display:inline">ด้อย</b> อยู่เป็นคู่ ลักษณะที่ปรากฏเป็นไปตามยีนเด่น</div>
+    <div class="card"><span class="i">3</span>ยีนคู่แยกกันเข้าไข่และอสุจิ แล้วกลับมาจับคู่ใหม่ตอนปฏิสนธิ</div>
+    <div class="card"><span class="i">4</span>ปกติยีนไม่เปลี่ยน แต่รังสีหรือสารเคมีทำให้เกิด “การผ่าเหล่า” (Mutation) ได้</div>
+  </div>
+
+  <h4>ความผิดปกติของโครโมโซม</h4>
+  <div class="tbl"><table>
+    <thead><tr><th>กลุ่มอาการ</th><th class="num">โครโมโซม</th><th>ลักษณะเด่น</th></tr></thead>
+    <tbody>
+      <tr><td>เทอร์เนอร์ (Turner)</td><td class="num">44+XO (45)</td><td>หญิง ตัวเตี้ย คอมีพังผืด รังไข่ไม่เจริญ เป็นหมัน</td></tr>
+      <tr><td>ไคลน์เฟลเตอร์ (Klinefelter)</td><td class="num">44+XXY (47)</td><td>ชายมีลักษณะคล้ายหญิง สะโพกผาย อัณฑะเล็ก เป็นหมัน</td></tr>
+      <tr><td>ซูเปอร์ฟีเมล (Super female)</td><td class="num">44+XXX (47)</td><td>หญิงดูปกติ แต่สติปัญญาต่ำ</td></tr>
+      <tr><td>ซูเปอร์เมน (Super men)</td><td class="num">44+XYY (47)</td><td>ชายสูงใหญ่ อารมณ์ร้าย โมโหง่าย (บางรายปกติ)</td></tr>
+      <tr><td>ดาวน์ซินโดรม (Down)</td><td class="num">คู่ที่ 21 เกิน</td><td>เชาวน์ปัญญาต่ำ หน้ากลม หางตาชี้ มักพบในแม่อายุเกิน 35 ปี</td></tr>
+      <tr><td>เอ็ดเวิร์ด (Edward)</td><td class="num">คู่ที่ 18 เกิน</td><td>หัวเล็ก นิ้วบิดงอ หัวใจพิการ ปัญญาอ่อน</td></tr>
+      <tr><td>พาทัว (Patau)</td><td class="num">คู่ที่ 13 เกิน</td><td>ปัญญาอ่อนมาก ปากแหว่งเพดานโหว่ อายุสั้นมาก</td></tr>
+    </tbody>
+  </table></div>
+
+  <h3><span class="sec">3.3</span>ประเภทของความแตกต่าง 9 ด้าน</h3>
+  <div class="cards" style="grid-template-columns:repeat(auto-fill,minmax(250px,1fr))">
+    <div class="card"><b>ร่างกาย</b>รูปร่าง การเคลื่อนไหว การทำงานของอวัยวะ สารเคมีชีวภาพ</div>
+    <div class="card"><b>สติปัญญา</b>ความสามารถคิดแก้ปัญหา เติบโตคงที่ช่วง 3–20 ปี</div>
+    <div class="card"><b>ความสัมฤทธิผล</b>ทางการศึกษา และทางอาชีพ</div>
+    <div class="card"><b>ความถนัด</b>ศักยภาพแฝง ทั้งความถนัดทั่วไปและเฉพาะ</div>
+    <div class="card"><b>ความสนใจ</b>ค้นหาได้จากการสังเกต คำพูด กิจกรรม แบบสอบถาม</div>
+    <div class="card"><b>อารมณ์</b>ความเข้ม ทิศทาง และการควบคุมต่างกัน ปรับได้ด้วยวุฒิภาวะ</div>
+    <div class="card"><b>เพศ</b>ชีววิทยา การเลี้ยงดู แรงจูงใจ ความคิด ความก้าวร้าว การใช้ภาษา</div>
+    <div class="card"><b>อายุ</b>ทารก → เด็ก (อยากรู้) → วัยรุ่น (พายุบุแคม) → ผู้ใหญ่ (รับผิดชอบ) → ชรา (สำเร็จ)</div>
+    <div class="card"><b>สังคม</b>ครอบครัว การเลี้ยงดู อาชีพพ่อแม่ ฐานะเศรษฐกิจ</div>
+  </div>
+
+  <div class="fig">
+    <div class="fig-t">สูตร IQ และระดับเชาวน์ปัญญาตามแบบทดสอบ WISC</div>
+    <div class="formula" style="margin-bottom:16px"><span class="tk">IQ</span><span class="op">=</span><span class="tk">อายุสมอง ÷ อายุจริง</span><span class="op">×</span><span class="tk">100</span></div>
+    <svg viewBox="0 0 640 120" role="img" aria-label="แถบระดับ IQ จาก 69 ลงไป ถึง 130 ขึ้นไป" style="min-width:560px">
+      <g font-size="11.5">
+        <rect style="fill:color-mix(in srgb, var(--c3) 14%, var(--surface))" x="0"   y="20" width="80"  height="40"/>
+        <rect style="fill:color-mix(in srgb, var(--c3) 24%, var(--surface))" x="80"  y="20" width="80"  height="40"/>
+        <rect style="fill:color-mix(in srgb, var(--c3) 34%, var(--surface))" x="160" y="20" width="80"  height="40"/>
+        <rect style="fill:var(--c3)" x="240" y="20" width="160" height="40"/>
+        <rect style="fill:color-mix(in srgb, var(--c3) 34%, var(--surface))" x="400" y="20" width="80"  height="40"/>
+        <rect style="fill:color-mix(in srgb, var(--c3) 24%, var(--surface))" x="480" y="20" width="80"  height="40"/>
+        <rect style="fill:color-mix(in srgb, var(--c3) 14%, var(--surface))" x="560" y="20" width="80"  height="40"/>
+        <text x="40" y="44" text-anchor="middle">≤ 69</text><text x="120" y="44" text-anchor="middle">70–79</text><text x="200" y="44" text-anchor="middle">80–89</text>
+        <text x="320" y="44" text-anchor="middle" style="fill:var(--surface);font-weight:700">90–109</text>
+        <text x="440" y="44" text-anchor="middle">110–119</text><text x="520" y="44" text-anchor="middle">120–129</text><text x="600" y="44" text-anchor="middle">130 +</text>
+        <text x="40" y="80" text-anchor="middle" class="mut">บกพร่อง</text><text x="120" y="80" text-anchor="middle" class="mut">คาบเส้น</text><text x="200" y="80" text-anchor="middle" class="mut">ค่อนข้างโง่</text>
+        <text x="320" y="80" text-anchor="middle">ปกติ / ปานกลาง</text>
+        <text x="440" y="80" text-anchor="middle" class="mut">ค่อนข้างฉลาด</text><text x="520" y="80" text-anchor="middle" class="mut">ฉลาด</text><text x="600" y="80" text-anchor="middle" class="mut">ฉลาดมาก</text>
+        <text x="320" y="104" text-anchor="middle" class="mut">คนส่วนใหญ่อยู่ช่วงนี้</text>
+      </g>
+    </svg>
+  </div>
+
+  <h3><span class="sec">3.4</span>แบบทดสอบประเภทต่าง ๆ</h3>
+  <div class="tbl"><table>
+    <thead><tr><th>ประเภท</th><th>ตัวอย่าง</th><th>ใช้วัดอะไร</th></tr></thead>
+    <tbody>
+      <tr><td>สติปัญญา</td><td>Stanford-Binet (2 ขวบ–ผู้ใหญ่)<br>Wechsler: WAIS (17 ปี+) · WISC (6–16 ปี) · WPPSI (4–6½ ปี)</td><td>ระดับเชาวน์ปัญญา · WAIS มี 11 ชุด (ด้านถ้อยคำ 6 + ด้านการประกอบการ 5) · WISC มี 12 ชุด</td></tr>
+      <tr><td>ความถนัด</td><td>ประสาทสัมผัส (Ortho-Rater, Audiometer) กล้ามเนื้อ ศิลปะ เสมียน ดนตรี กลไก</td><td>ความสามารถเฉพาะด้านเพื่อการเรียนและอาชีพ</td></tr>
+      <tr><td>ความสนใจ</td><td>Strong (SVIB) · Kuder (KPR)</td><td>ความสนใจด้านอาชีพและเรื่องส่วนตัว</td></tr>
+      <tr><td>เจตคติ</td><td>แบบสอบถาม · Rating scale</td><td>ชอบ/ไม่ชอบ เห็นด้วย/ไม่เห็นด้วย (ต้องตอบตามจริง)</td></tr>
+      <tr><td>บุคลิกภาพ</td><td>MMPI (550 ข้อ) · Projective: Rorschach, TAT, Play therapy</td><td>ลักษณะบุคลิกภาพและความผิดปกติทางจิต</td></tr>
+    </tbody>
+  </table></div>
+  <div class="memo"><b>เคล็ดจำ Wechsler:</b> <b>A</b>dult = ผู้ใหญ่ (WAIS) · <b>C</b>hildren = เด็ก (WISC) · <b>P</b>reschool = ก่อนวัยเรียน (WPPSI)</div>
+  <a class="backtop" href="#top">↑ กลับไปสารบัญ</a>
+</section>
+
+<!-- ================= บทที่ 4 ================= -->
+<section class="chapter" id="ch4" style="--ch:var(--c4)">
+  <div class="ch-head">
+    <div class="ch-num">04</div>
+    <div><div class="lbl">บทที่ 4</div><h2>พัฒนาการของมนุษย์</h2></div>
+    <div class="tldr"><b>ใจความสำคัญ</b> พัฒนาการคือการเปลี่ยนแปลงเชิง <b>คุณภาพ</b> อย่างต่อเนื่องตั้งแต่ปฏิสนธิจนตาย ส่วนการเจริญเติบโตคือการเพิ่มเชิง <b>ปริมาณ</b> พัฒนาการเกิดจากวุฒิภาวะร่วมกับการเรียนรู้ บทนี้รวมทฤษฎีสำคัญ 5 ทฤษฎี ได้แก่ สติปัญญาของเพียเจต์และบรูเนอร์ พัฒนาการทางเพศของฟรอยด์ พัฒนาการทางสังคมของอีริคสัน และจริยธรรมของโคลเบิร์ก</div>
+  </div>
+
+  <h3><span class="sec">4.1–4.2</span>พัฒนาการ ≠ การเจริญเติบโต</h3>
+  <div class="vs">
+    <div class="side"><h4>พัฒนาการ (Development)</h4>เปลี่ยนแปลงด้าน <b>คุณภาพ</b> ต่อเนื่องไม่ขาดสาย ตั้งแต่ปฏิสนธิจนสิ้นชีวิต (Hurlock, 1964)</div>
+    <div class="mid">vs</div>
+    <div class="side alt"><h4>การเจริญเติบโต (Growth)</h4>เปลี่ยนแปลงด้าน <b>จำนวนและปริมาณ</b> เช่น ส่วนสูง น้ำหนัก</div>
+  </div>
+  <div class="fig">
+    <div class="fig-t">องค์ประกอบของพัฒนาการ</div>
+    <div class="formula">
+      <span class="tk">วุฒิภาวะ<br><small class="en">ความพร้อมตามธรรมชาติของร่างกาย</small></span><span class="op">+</span>
+      <span class="tk">การเรียนรู้<br><small class="en">เปลี่ยนพฤติกรรมจากประสบการณ์</small></span><span class="op">=</span>
+      <span class="tk" style="background:var(--ch);color:var(--surface)">พัฒนาการที่สมบูรณ์</span>
+    </div>
+    <p class="cap">เพียเจต์: “แยกวุฒิภาวะออกจากการเรียนรู้ไม่ได้” · กีเซลล์: “ถ้าวุฒิภาวะยังไม่พร้อม การเรียนรู้จะไม่พัฒนา”</p>
+  </div>
+
+  <h3><span class="sec">4.3</span>วิธีศึกษาพัฒนาการ</h3>
+  <div class="tbl"><table>
+    <thead><tr><th>วิธี</th><th>ทำอย่างไร</th><th>ข้อดี</th><th>ข้อเสีย</th></tr></thead>
+    <tbody>
+      <tr><td>ระยะยาว<br><span class="en">Longitudinal</span></td><td>ติดตามคนกลุ่มเดิมต่อเนื่องเป็นเวลานาน</td><td>เห็นพัฒนาการที่ต่อเนื่อง</td><td>ใช้เวลานาน ค่าใช้จ่ายสูง</td></tr>
+      <tr><td>ภาคตัดขวาง<br><span class="en">Cross-sectional</span></td><td>ศึกษาหลายกลุ่มอายุพร้อมกันในเวลาสั้น ๆ</td><td>ประหยัดเวลาและเงิน</td><td>แต่ละกลุ่มมีประสบการณ์ต่างกัน สรุปผลยากกว่า</td></tr>
+    </tbody>
+  </table></div>
+  <div class="memo"><b>ลักษณะพัฒนาการ (กฎของกีเซลล์และเพิ่มเติม)</b> มีทิศทางเฉพาะ · ต่อเนื่อง · อาจชะงักงัน · แต่ละคนเกิดในอัตราไม่เท่ากัน · แต่ละช่วงวัยพัฒนาเร็วช้าไม่เท่ากัน</div>
+
+  <h3><span class="sec">4.5</span>พัฒนาการก่อนคลอด</h3>
+  <div class="fig">
+    <div class="stages" style="--n:3">
+      <div class="stage"><span class="age">สัปดาห์ 0–2</span><b>ระยะไข่สุก</b><p>Period of ovum ช่วงแรกของการตั้งครรภ์</p></div>
+      <div class="stage"><span class="age">สัปดาห์ 2–8</span><b>ระยะตัวอ่อน ★ สำคัญที่สุด</b><p>เปลี่ยนเร็วที่สุด เซลล์แบ่ง 3 ชั้น: ชั้นใน → ทางเดินอาหาร · ชั้นกลาง → กล้ามเนื้อ กระดูก หลอดเลือด · ชั้นนอก → ผิวหนัง ประสาท สมอง</p></div>
+      <div class="stage"><span class="age">เดือน 3 – คลอด</span><b>ระยะฟีตัส</b><p>ประมาณ 7 เดือน ช่วงที่ยาวที่สุด อวัยวะสมบูรณ์ขึ้นและลำตัวยาวขึ้น</p></div>
+    </div>
+  </div>
+
+  <h3><span class="sec">4.7</span>ทฤษฎีพัฒนาการด้านสติปัญญา</h3>
+  <h4>เพียเจต์ (Jean Piaget) · 4 ขั้น</h4>
+  <div class="fig">
+    <div class="stairs" style="--n:4">
+      <div class="step" style="--k:12;height:110px"><span class="age">แรกเกิด–2 ปี</span><b>ประสาทสัมผัสและการเคลื่อนไหว</b>แยกตัวเองออกจากสิ่งแวดล้อม</div>
+      <div class="step" style="--k:22;height:170px"><span class="age">2–7 ปี</span><b>ก่อนปฏิบัติการ</b>ยึดตนเองเป็นศูนย์กลาง (2–4) เริ่มจัดหมวดหมู่ เข้าใจจำนวน (4–7)</div>
+      <div class="step" style="--k:34;height:220px"><span class="age">7–11 ปี</span><b>ปฏิบัติการคิดแบบรูปธรรม</b>ใช้เหตุผลกับสิ่งที่จับต้องได้ คิดย้อนกลับได้</div>
+      <div class="step" style="--k:48;height:270px"><span class="age">11–15 ปี</span><b>ปฏิบัติการคิดแบบนามธรรม</b>เข้าใจกฎเกณฑ์สังคม ตั้งสมมติฐาน ทดลอง พิสูจน์</div>
+    </div>
+  </div>
+  <h4>บรูเนอร์ (Jerome Bruner) · 3 ขั้น</h4>
+  <div class="flow">
+    <div class="node"><b>Enactive · การกระทำ</b><small>คิดผ่านการเคลื่อนไหว ไขว่คว้า</small></div><div class="arr">→</div>
+    <div class="node"><b>Iconic · การจำภาพ</b><small>จำรูปร่างวัตถุเป็นภาพในใจ</small></div><div class="arr">→</div>
+    <div class="node hot"><b>Symbolic · สัญลักษณ์</b><small>ใช้ภาษา คำ ประโยค</small></div>
+  </div>
+
+  <h3><span class="sec">4.7</span>ฟรอยด์: พัฒนาการทางเพศ 5 ขั้น</h3>
+  <div class="fig">
+    <div class="stages" style="--n:5">
+      <div class="stage"><span class="age">0–1 ปี</span><b>ขั้นปาก (Oral)</b><p>สุขที่ปาก ถ้าชะงักงัน (Fixation) โตไปช่างพูด กินจุกจิก สูบบุหรี่</p></div>
+      <div class="stage"><span class="age">1–3 ปี</span><b>ขั้นทวารหนัก (Anal)</b><p>ฝึกขับถ่ายเข้มงวดเกิน → ก้าวร้าว · ปล่อยเกิน → มักง่าย สุรุ่ยสุร่าย</p></div>
+      <div class="stage"><span class="age">3–6 ปี</span><b>ขั้นอวัยวะเพศ (Phallic)</b><p>ปมอีดิปุส/อีเลกตรา เด็กชายติดแม่ เด็กหญิงติดพ่อ</p></div>
+      <div class="stage"><span class="age">6–12 ปี</span><b>ขั้นแฝง (Latency)</b><p>เข้าโรงเรียน สนใจสิ่งแวดล้อมรอบตัว</p></div>
+      <div class="stage"><span class="age">12 ปี +</span><b>ขั้นวัยรุ่น (Genital)</b><p>สนใจเพศตรงข้าม อยากให้สังคมยอมรับ</p></div>
+    </div>
+  </div>
+
+  <h3><span class="sec">4.7</span>อีริคสัน: พัฒนาการทางสังคม 8 ขั้น</h3>
+  <div class="fig">
+    <div class="stages" style="--n:8">
+      <div class="stage"><span class="age">0–1</span><b>ไว้วางใจ vs ไม่ไว้วางใจ</b></div>
+      <div class="stage"><span class="age">1–3</span><b>เป็นตัวเอง vs ละอาย สงสัย</b></div>
+      <div class="stage"><span class="age">3–6</span><b>ริเริ่ม vs รู้สึกผิด</b></div>
+      <div class="stage"><span class="age">6–12</span><b>ขยัน vs ด้อย</b></div>
+      <div class="stage"><span class="age">13–20</span><b>มีเอกลักษณ์ vs สับสน</b></div>
+      <div class="stage"><span class="age">20–40</span><b>ใกล้ชิด vs โดดเดี่ยว</b></div>
+      <div class="stage"><span class="age">40–60</span><b>เป็นหลักให้ผู้อื่น vs หมกมุ่นแต่ตนเอง</b></div>
+      <div class="stage"><span class="age">60+</span><b>มั่นคงสมบูรณ์ vs ท้อแท้สิ้นหวัง</b></div>
+    </div>
+    <p class="cap">แต่ละขั้นเป็น “ทางแยก” ถ้าผ่านด้านบวกได้ จะพร้อมสำหรับขั้นต่อไป (ทฤษฎีนี้ปรากฏอีกครั้งในบทที่ 9)</p>
+  </div>
+
+  <h3><span class="sec">4.7</span>โคลเบิร์ก: พัฒนาการทางจริยธรรม 3 ระดับ 6 ขั้น</h3>
+  <div class="fig">
+    <div class="stairs" style="--n:6">
+      <div class="step" style="--k:10;height:96px"><span class="age">2–7 ปี</span><b>1 หลบเลี่ยงการถูกลงโทษ</b></div>
+      <div class="step" style="--k:16;height:126px"><span class="age">7–10 ปี</span><b>2 แสวงหารางวัล</b></div>
+      <div class="step" style="--k:24;height:156px"><span class="age">10–13 ปี</span><b>3 ทำตามที่ผู้อื่นเห็นชอบ</b></div>
+      <div class="step" style="--k:32;height:186px"><span class="age">13–16 ปี</span><b>4 ทำตามหน้าที่ทางสังคม</b></div>
+      <div class="step" style="--k:42;height:216px"><span class="age">16–20 ปี</span><b>5 ทำตามคำมั่นสัญญา</b>เพื่อประโยชน์ส่วนรวม</div>
+      <div class="step" style="--k:54;height:246px"><span class="age">ผู้ใหญ่</span><b>6 ยึดอุดมคติสากล</b>เลี่ยงการตำหนิตนเอง</div>
+    </div>
+    <div class="lvl" style="--n:6">
+      <div style="grid-column:span 2">ระดับ 1 ก่อนจริยธรรม</div>
+      <div style="grid-column:span 2">ระดับ 2 คล้อยตามจริยธรรม</div>
+      <div style="grid-column:span 2">ระดับ 3 มีจริยธรรมของตน</div>
+    </div>
+  </div>
+
+  <h3><span class="sec">4.7</span>พัฒนาการทางอารมณ์ของเด็ก</h3>
+  <div class="fig">
+    <div class="flow">
+      <div class="node"><b>แรกเกิด</b><small>ตื่นเต้นอย่างเดียว</small></div><div class="arr">→</div>
+      <div class="node"><b>แยกเป็น 2</b><small>พอใจ / ไม่พอใจ</small></div><div class="arr">→</div>
+      <div class="node hot"><b>อารมณ์หลัก 5 อย่าง</b><small>ดีใจ (2–3 เดือน) · โกรธ (6 เดือน) · อิจฉา (1½ ปี) · กลัว (เรียนรู้) · รัก (รักตนเองก่อน แล้วรักผู้อื่น)</small></div>
+    </div>
+  </div>
+  <div class="memo"><b>เคล็ดจำ:</b> ฟรอยด์ 5 ขั้น “<b>ปาก ทวาร เพศ แฝง วัยรุ่น</b>” · อีริคสันมี 8 ขั้นครอบคลุมทั้งชีวิต · โคลเบิร์ก 6 ขั้น จาก “กลัวโดนลงโทษ” ไปสู่ “ทำตามหลักการของตนเอง”</div>
+  <a class="backtop" href="#top">↑ กลับไปสารบัญ</a>
+</section>
+
+<!-- ================= บทที่ 5 ================= -->
+<section class="chapter" id="ch5" style="--ch:var(--c5)">
+  <div class="ch-head">
+    <div class="ch-num">05</div>
+    <div><div class="lbl">บทที่ 5</div><h2>การสัมผัสและการรับรู้</h2></div>
+    <div class="tldr"><b>ใจความสำคัญ</b> <b>การสัมผัส</b> คือการที่อวัยวะรับรู้สิ่งเร้าเป็นขั้นแรก ส่วน <b>การรับรู้</b> คือการแปลความหมายต่อว่าสิ่งนั้นคืออะไร มนุษย์มีประสาทสัมผัส 7 ประเภท ความแรงน้อยที่สุดที่รู้สึกได้เรียกว่า Threshold สมองจัดระเบียบภาพตามหลักเกสตัลท์ จึงเกิดทั้งการรับรู้ความลึกและภาพลวงตาได้</div>
+  </div>
+
+  <h3><span class="sec">5.1</span>สัมผัส → รับรู้</h3>
+  <div class="fig">
+    <div class="flow">
+      <div class="node"><b>สิ่งเร้า</b><small>แสง เสียง กลิ่น</small></div><div class="arr">→</div>
+      <div class="node"><b>การสัมผัส</b><small>Sensation · อวัยวะรับรู้สึก</small></div><div class="arr">→</div>
+      <div class="node"><b>การแปลความหมาย</b><small>ใช้ความรู้และประสบการณ์เดิม</small></div><div class="arr">→</div>
+      <div class="node hot"><b>การรับรู้</b><small>Perception · “นี่คืออะไร อยู่ที่ไหน”</small></div>
+    </div>
+  </div>
+  <div class="two">
+    <div class="fig">
+      <div class="fig-t">Threshold = เส้นแบ่งระหว่างรู้สึกกับไม่รู้สึก</div>
+      <div class="vs" style="grid-template-columns:1fr">
+        <div class="side"><h4>Absolute threshold</h4>ความเข้มน้อยที่สุดที่ทำให้รู้สึกว่า “มีอะไรเกิดขึ้น”</div>
+        <div class="side alt"><h4>Difference threshold</h4>ความต่างน้อยที่สุดที่ทำให้รู้สึกว่า “สองสิ่งไม่เท่ากัน”</div>
+      </div>
+    </div>
+    <div class="fig">
+      <div class="fig-t">ตัวอย่าง Absolute threshold</div>
+      <table style="font-size:.86rem"><tbody>
+        <tr><td>การเห็น</td><td>แสงเทียนไกล 50 กม. ในคืนมืดสนิท</td></tr>
+        <tr><td>การได้ยิน</td><td>เสียงนาฬิกาไกล 6 เมตรในที่เงียบสนิท</td></tr>
+        <tr><td>การรับรส</td><td>เกลือ 1 กรัมในน้ำ 500 ลิตร</td></tr>
+        <tr><td>การได้กลิ่น</td><td>น้ำหอม 1 หยดในห้องชุด 3 ห้องนอน</td></tr>
+        <tr><td>การสัมผัส</td><td>ปีกผึ้งตกบนแก้มจากระยะ 1 ซม.</td></tr>
+      </tbody></table>
+    </div>
+  </div>
+
+  <h3><span class="sec">5.2</span>ประสาทสัมผัส 7 ประเภท</h3>
+  <div class="cards">
+    <div class="card"><b>การเห็น</b>คลื่นแสง 400–800 nm</div>
+    <div class="card"><b>การได้ยิน</b>20–20,000 Hz · ความดังวัดเป็นเดซิเบล</div>
+    <div class="card"><b>การได้กลิ่น</b>โมเลกุลในอากาศ → Olfactory epithelium</div>
+    <div class="card"><b>การรับรส</b>สารละลาย → ตุ่มรับรส (Taste bud)</div>
+    <div class="card"><b>ผิวหนัง</b>เจ็บ ร้อน เย็น · 3 ชั้น: หนังกำพร้า หนังแท้ ไขมัน</div>
+    <div class="card"><b>การเคลื่อนไหว</b>Kinesthetic · ตัวรับในกล้ามเนื้อ เอ็น ข้อต่อ</div>
+    <div class="card"><b>การทรงตัว</b>Vestibular · ถุงเวสติบูลาร์และท่อครึ่งวงกลมในหูชั้นใน</div>
+  </div>
+
+  <h4>เส้นทางการเห็น</h4>
+  <div class="fig">
+    <div class="flow">
+      <div class="node"><b>กระจกตา</b><small>Cornea</small></div><div class="arr">→</div>
+      <div class="node"><b>รูม่านตา</b><small>Pupil · ปรับขนาดด้วย Ciliary muscle</small></div><div class="arr">→</div>
+      <div class="node"><b>เลนส์</b><small>ปรับนูน/แฟบ โฟกัส</small></div><div class="arr">→</div>
+      <div class="node hot"><b>เรตินา</b><small>Rods + Cones</small></div><div class="arr">→</div>
+      <div class="node"><b>Bipolar → Ganglion</b><small>รวมเป็นประสาทตา</small></div><div class="arr">→</div>
+      <div class="node"><b>สมอง</b><small>พูท้ายทอย</small></div>
+    </div>
+  </div>
+  <div class="tbl"><table>
+    <thead><tr><th>เซลล์รับแสง</th><th>ไวต่อ</th><th>ทำงานเมื่อ</th></tr></thead>
+    <tbody>
+      <tr><td>รูปแท่ง (Rods)</td><td>ขาว-ดำ</td><td>กลางคืน ที่มืด</td></tr>
+      <tr><td>รูปกรวย (Cones)</td><td>สีต่าง ๆ</td><td>กลางวัน ที่สว่าง · ถ้าขาดไปจะเกิดตาบอดสี</td></tr>
+    </tbody>
+  </table></div>
+  <p class="cap">จุดบอด (Blind spot) = ที่ประสาทตารวมกัน ไม่มีเซลล์รับแสง · Fovea = จุดที่เห็นชัดที่สุด · ความผิดปกติ: สายตาเอียง ตาเหล่ รูระบายน้ำตาตัน ตาบอดสี (ทั้งหมด / บางสี / คู่เขียว-แดง)</p>
+
+  <h4>โครงสร้างหู 3 ชั้น</h4>
+  <div class="flow">
+    <div class="node"><b>หูชั้นนอก</b><small>ใบหู รูหู เยื่อแก้วหู · รับคลื่นเสียง</small></div><div class="arr">→</div>
+    <div class="node"><b>หูชั้นกลาง</b><small>กระดูกค้อน ทั่ง โกลน · ท่อยูสเตเชียนปรับความดัน</small></div><div class="arr">→</div>
+    <div class="node hot"><b>หูชั้นใน</b><small>Cochlea (คล้ายหอยโข่ง) → ได้ยิน · Semicircular canals → ทรงตัว</small></div>
+  </div>
+
+  <h3><span class="sec">5.3</span>หลักการรับรู้ (เกสตัลท์)</h3>
+  <div class="cards" style="grid-template-columns:repeat(auto-fill,minmax(180px,1fr))">
+    <div class="card">
+      <svg viewBox="0 0 120 70" aria-label="ภาพแจกันหรือใบหน้าสองข้าง"><rect width="120" height="70" style="fill:var(--surface2)"/><path d="M30,0 L90,0 C80,12 76,20 82,30 C88,38 76,44 76,52 C76,60 84,64 90,70 L30,70 C36,64 44,60 44,52 C44,44 32,38 38,30 C44,20 40,12 30,0Z" style="fill:var(--c5)"/></svg>
+      <b>ภาพและพื้น</b>เห็นแจกันหรือใบหน้าสองข้าง สลับกันได้ (ภาพสองนัย)</div>
+    <div class="card">
+      <svg viewBox="0 0 120 70" aria-label="วงกลมที่มีช่องว่างแต่เรามองเห็นเป็นวงกลม"><path d="M60,8 A27,27 0 1,1 33,38" fill="none" style="stroke:var(--c5)" stroke-width="5"/></svg>
+      <b>การต่อเติมให้สมบูรณ์</b>Closure · สมองเติมส่วนที่ขาดหาย</div>
+    <div class="card">
+      <svg viewBox="0 0 120 70" aria-label="จุดที่อยู่ใกล้กันถูกมองเป็นกลุ่ม"><g style="fill:var(--c5)"><circle cx="14" cy="20" r="6"/><circle cx="30" cy="20" r="6"/><circle cx="14" cy="40" r="6"/><circle cx="30" cy="40" r="6"/><circle cx="78" cy="20" r="6"/><circle cx="94" cy="20" r="6"/><circle cx="110" cy="20" r="6"/><circle cx="78" cy="40" r="6"/><circle cx="94" cy="40" r="6"/><circle cx="110" cy="40" r="6"/></g></svg>
+      <b>ความใกล้ชิด</b>Proximity · สิ่งที่อยู่ใกล้กันถูกมองเป็นกลุ่มเดียว</div>
+    <div class="card">
+      <svg viewBox="0 0 120 70" aria-label="เส้นสองเส้นตัดกันแต่เรามองต่อเนื่อง"><path d="M5,60 C40,60 80,10 115,10" fill="none" style="stroke:var(--c5)" stroke-width="4"/><path d="M5,10 C40,10 80,60 115,60" fill="none" style="stroke:var(--muted)" stroke-width="4"/></svg>
+      <b>ความต่อเนื่อง</b>Continuity · มองเส้นตามทิศทางเดิม</div>
+    <div class="card">
+      <svg viewBox="0 0 120 70" aria-label="วงกลมกับสี่เหลี่ยมถูกมองแยกตามรูปร่าง"><g><circle cx="15" cy="15" r="7" style="fill:var(--c5)"/><rect x="33" y="8" width="14" height="14" style="fill:var(--muted)"/><circle cx="65" cy="15" r="7" style="fill:var(--c5)"/><rect x="83" y="8" width="14" height="14" style="fill:var(--muted)"/><circle cx="15" cy="45" r="7" style="fill:var(--c5)"/><rect x="33" y="38" width="14" height="14" style="fill:var(--muted)"/><circle cx="65" cy="45" r="7" style="fill:var(--c5)"/><rect x="83" y="38" width="14" height="14" style="fill:var(--muted)"/></g></svg>
+      <b>ความคล้ายกัน</b>Similarity · สิ่งที่หน้าตาเหมือนกันถูกจัดกลุ่มรวมกัน</div>
+  </div>
+  <p class="cap">ปรากฏการณ์คงที่ (Constancy): เรายังรับรู้ <b>สี ขนาด รูปร่าง</b> ของวัตถุคงเดิม แม้แสงหรือระยะจะเปลี่ยน</p>
+
+  <div class="two">
+    <div class="fig">
+      <div class="fig-t">ภาพลวงตามุลเลอร์-ไลเออร์ (Müller-Lyer)</div>
+      <svg viewBox="0 0 300 130" role="img" aria-label="เส้นสองเส้นยาวเท่ากัน แต่เส้นที่หัวลูกศรชี้ออกดูยาวกว่า">
+        <g style="stroke:var(--c5)" stroke-width="3" fill="none">
+          <line x1="70" y1="35" x2="230" y2="35"/><path d="M85,20 L70,35 L85,50 M215,20 L230,35 L215,50"/>
+          <line x1="70" y1="95" x2="230" y2="95"/><path d="M55,80 L70,95 L55,110 M245,80 L230,95 L245,110"/>
+        </g>
+      </svg>
+      <p class="cap">เส้นทั้งสองยาวเท่ากัน แต่เส้นล่างดูยาวกว่า เพราะส่วนที่เติมเข้ามาหลอกการรับรู้ · ภาพลวงตาอื่น: พอนโซ (มิติลึก) · เฮริง (เส้นตัดกัน) · ขนาดสัมพันธ์</p>
+    </div>
+    <div class="fig">
+      <div class="fig-t">การรับรู้ความลึก</div>
+      <div class="tree" style="min-width:0"><div class="root">ความลึก / ระยะทาง</div><div class="stem"></div>
+        <div class="kids" style="--edge:25%">
+          <div class="kid"><div class="box"><b>ใช้ 2 ตา</b></div><div class="sub"><div>Stereoscopic vision: สองตาเห็นมุมต่างกันเล็กน้อย</div><div>Convergence: ลูกตาลู่เข้าเมื่อวัตถุใกล้</div></div></div>
+          <div class="kid"><div class="box"><b>ใช้ตาเดียว</b></div><div class="sub"><div>ขนาด · การซ้อนกัน</div><div>Perspective · แสงและเงา</div><div>การเคลื่อนไหว</div></div></div>
+        </div></div>
+      <p class="cap">กิบสันและวอล์ก (1960) ทดลองกับทารกด้วย “หน้าผามายา” (Visual cliff)</p>
+    </div>
+  </div>
+  <div class="memo"><b>ปัจจัยที่มีผลต่อการรับรู้</b> ภายในผู้รับรู้: แรงจูงใจ ความสนใจ ความต้องการ ทัศนคติ ค่านิยม · ภายนอก: สิ่งเร้าที่เปลี่ยนแปลง เข้มหรือใหญ่ เคลื่อนไหว หรือเกิดซ้ำ ๆ</div>
+  <a class="backtop" href="#top">↑ กลับไปสารบัญ</a>
+</section>
+
+<!-- ================= บทที่ 6 ================= -->
+<section class="chapter" id="ch6" style="--ch:var(--c6)">
+  <div class="ch-head">
+    <div class="ch-num">06</div>
+    <div><div class="lbl">บทที่ 6</div><h2>การเรียนรู้</h2></div>
+    <div class="tldr"><b>ใจความสำคัญ</b> การเรียนรู้คือการเปลี่ยนแปลงพฤติกรรมที่ <b>ค่อนข้างถาวร</b> จากประสบการณ์และการฝึกฝน ทฤษฎีแบ่งเป็น 2 กลุ่ม กลุ่มแรกเชื่อมโยงสิ่งเร้ากับการตอบสนอง (ธอร์นไดค์ พาฟลอฟ สกินเนอร์) กลุ่มที่สองเน้นความคิดความเข้าใจ (เกสตัลท์/โคห์เลอร์ โทลแมน เลวิน)</div>
+  </div>
+
+  <h3><span class="sec">6.1–6.2</span>ลักษณะของการเรียนรู้และการถ่ายโยง</h3>
+  <div class="cards">
+    <div class="card"><b>ลักษณะการเรียนรู้</b>ต่อเนื่องจากการรับรู้ · เปลี่ยนพฤติกรรม · คงทนระยะหนึ่ง · ลืมได้ · ถ่ายโยงได้</div>
+    <div class="card"><b>ถ่ายโยงทางบวก</b>เรียนสิ่งเก่าช่วยให้เรียนสิ่งใหม่ง่ายขึ้น</div>
+    <div class="card"><b>ถ่ายโยงทางลบ</b>สิ่งเก่าขัดขวางการเรียนสิ่งใหม่</div>
+    <div class="card"><b>ถ่ายโยงชนิดศูนย์</b>ไม่มีผลต่อกันเลย</div>
+  </div>
+
+  <h3><span class="sec">6.3</span>แผนผังทฤษฎีการเรียนรู้</h3>
+  <div class="fig">
+    <div class="tree" style="min-width:680px">
+      <div class="root">ทฤษฎีการเรียนรู้</div><div class="stem"></div>
+      <div class="kids" style="--edge:25%">
+        <div class="kid"><div class="box"><b>1. ความสัมพันธ์ต่อเนื่อง</b><span class="en">Associative · S–R</span></div>
+          <div class="sub"><div>ธอร์นไดค์: ลองผิดลองถูก</div><div>พาฟลอฟ: วางเงื่อนไขแบบคลาสสิก</div><div>สกินเนอร์: วางเงื่อนไขแบบการกระทำ</div></div></div>
+        <div class="kid"><div class="box"><b>2. ความคิดความเข้าใจ</b><span class="en">Cognitive · Field</span></div>
+          <div class="sub"><div>โคห์เลอร์ (เกสตัลท์): การหยั่งเห็น</div><div>โทลแมน: แผนที่ความคิด</div><div>เลวิน: สนามชีวิตของแต่ละคน</div></div></div>
+      </div>
+    </div>
+  </div>
+
+  <h4>ธอร์นไดค์ (บิดาแห่งจิตวิทยาการศึกษา) · ลองผิดลองถูก</h4>
+  <div class="flow">
+    <div class="node"><b>แมวหิวในกรง</b><small>สิ่งเร้า = อาหาร</small></div><div class="arr">→</div>
+    <div class="node"><b>ลองทำหลายแบบ</b><small>ข้อต่อ = พฤติกรรมจนเปิดประตูได้</small></div><div class="arr">→</div>
+    <div class="node hot"><b>ได้กินอาหาร</b><small>การตอบสนอง</small></div>
+  </div>
+  <div class="howto" style="margin-top:10px"><span class="pill">กฎแห่งผล</span><span class="pill">กฎแห่งความพร้อม</span><span class="pill">กฎแห่งการฝึกหัด</span><span class="pill">รางวัลสำคัญ</span></div>
+
+  <h4>พาฟลอฟ · การวางเงื่อนไขแบบคลาสสิก (1927)</h4>
+  <div class="fig">
+    <div class="fig-t">การทดลองกับสุนัข 4 ขั้น</div>
+    <div class="tbl" style="margin-top:0;border:0"><table>
+      <thead><tr><th>ขั้น</th><th>สิ่งเร้า</th><th>ผล</th></tr></thead>
+      <tbody>
+        <tr><td>1 ก่อนวางเงื่อนไข</td><td>กระดิ่ง (CS) อย่างเดียว</td><td>ไม่มีน้ำลาย แค่กระดิกหู</td></tr>
+        <tr><td>2 ธรรมชาติ</td><td>ผงเนื้อ (UCS)</td><td>น้ำลายไหล (UCR)</td></tr>
+        <tr><td>3 ระหว่างวางเงื่อนไข</td><td>กระดิ่ง + ผงเนื้อ ซ้ำ 10–20 ครั้ง</td><td>น้ำลายไหล (UCR)</td></tr>
+        <tr><td>4 หลังวางเงื่อนไข</td><td>กระดิ่ง (CS) อย่างเดียว</td><td><b>น้ำลายไหล (CR)</b> = เกิดการเรียนรู้</td></tr>
+      </tbody>
+    </table></div>
+  </div>
+
+  <div class="fig">
+    <div class="fig-t">จังหวะการให้ CS คู่กับ UCS</div>
+    <svg viewBox="0 0 620 190" role="img" aria-label="แผนภาพเวลา 4 แบบ simultaneous delayed trace backward" style="min-width:520px">
+      <g font-size="12">
+        <text x="0" y="30">Simultaneous</text><text x="0" y="74">Delayed</text><text x="0" y="118">Trace</text><text x="0" y="162">Backward</text>
+        <g style="fill:var(--c6)">
+          <rect x="150" y="16" width="140" height="10" rx="3"/><rect x="150" y="60" width="200" height="10" rx="3"/><rect x="150" y="104" width="80" height="10" rx="3"/><rect x="310" y="148" width="80" height="10" rx="3"/>
+        </g>
+        <g style="fill:var(--c3)">
+          <rect x="150" y="30" width="140" height="10" rx="3"/><rect x="260" y="74" width="90" height="10" rx="3"/><rect x="290" y="118" width="90" height="10" rx="3"/><rect x="190" y="162" width="100" height="10" rx="3"/>
+        </g>
+        <text x="410" y="30" class="mut">ให้พร้อมกัน</text>
+        <text x="410" y="74" class="mut">CS ก่อนหลายวินาที แล้วซ้อนกัน</text>
+        <text x="410" y="118" class="mut">CS หยุดแล้วจึงให้ UCS</text>
+        <text x="410" y="162" style="fill:var(--bad)">CS ตามหลัง UCS → ไม่เกิดการเรียนรู้</text>
+      </g>
+    </svg>
+    <div class="howto"><span><span class="key" style="background:var(--c6)"></span>CS (กระดิ่ง)</span><span><span class="key" style="background:var(--c3)"></span>UCS (อาหาร)</span></div>
+  </div>
+  <div class="cards">
+    <div class="card"><b>การเสริมแรง</b>Reinforcement ทำให้การตอบสนองคงอยู่</div>
+    <div class="card"><b>การหยุดพฤติกรรม</b>Extinction · ให้ CS ซ้ำโดยไม่มี UCS จนการตอบสนองหายไป</div>
+    <div class="card"><b>การฟื้นกลับเอง</b>Spontaneous recovery · พฤติกรรมที่หายไปกลับมาเอง</div>
+    <div class="card"><b>การแผ่ขยาย</b>Generalization · ตอบสนองต่อสิ่งเร้าที่คล้ายกันด้วย</div>
+    <div class="card"><b>การจำแนก</b>Discrimination · แยกได้ว่าสิ่งเร้าใดใช่ ใดไม่ใช่</div>
+  </div>
+
+  <h4>สกินเนอร์ · การวางเงื่อนไขแบบการกระทำ (Operant)</h4>
+  <div class="flow">
+    <div class="node"><b>หนูหิวในกล่องสกินเนอร์</b></div><div class="arr">→</div>
+    <div class="node"><b>บังเอิญกดคาน</b></div><div class="arr">→</div>
+    <div class="node"><b>ไฟสว่าง อาหารตก</b><small>การเสริมแรง</small></div><div class="arr">→</div>
+    <div class="node hot"><b>กดคานเร็วขึ้นเรื่อย ๆ</b><small>เรียนรู้แล้ว</small></div>
+  </div>
+
+  <div class="fig">
+    <div class="fig-t">ตารางสรุป: ให้หรือเอาออก × เพิ่มหรือลดพฤติกรรม (นิยามสากล)</div>
+    <div class="tbl" style="margin-top:0;border:0"><table>
+      <thead><tr><th></th><th>ให้สิ่งเร้า (+)</th><th>เอาสิ่งเร้าออก (−)</th></tr></thead>
+      <tbody>
+        <tr><td>เพิ่มพฤติกรรม</td><td><b>เสริมแรงทางบวก</b><br>ทำดีได้คำชม</td><td><b>เสริมแรงทางลบ</b><br>ทำการบ้านเสร็จ เลยไม่โดนบ่น</td></tr>
+        <tr><td>ลดพฤติกรรม</td><td><b>ลงโทษทางบวก</b><br>คุยในห้องแล้วโดนตำหนิ</td><td><b>ลงโทษทางลบ</b><br>แกล้งเพื่อนเลยถูกแยกไปนั่งคนเดียว</td></tr>
+      </tbody>
+    </table></div>
+    <div class="note"><b>หมายเหตุ:</b> เอกสารประกอบการเรียนยกตัวอย่าง “แยกนักเรียนที่คุยไปนั่งมุมห้อง” เป็นการเสริมแรงทางลบ ส่วนตำราสากลส่วนใหญ่จัดตัวอย่างนี้เป็นการลงโทษทางลบ (Time-out) ควรตอบตามที่ผู้สอนใช้</div>
+  </div>
+
+  <h4>ตารางการเสริมแรง 4 แบบ</h4>
+  <div class="tbl"><table>
+    <thead><tr><th></th><th>แน่นอน (Fixed)</th><th>ไม่แน่นอน (Variable)</th></tr></thead>
+    <tbody>
+      <tr><td>นับ “จำนวนครั้ง”<br><span class="en">Ratio</span></td><td><b>FR</b> ทำครบตามจำนวนได้รางวัล เช่น คูปองกาแฟ 10 แก้วฟรี 1</td><td><b>VR</b> ไม่รู้ว่าต้องทำกี่ครั้ง เช่น ซื้อสลาก ส่งชิงโชค</td></tr>
+      <tr><td>นับ “ช่วงเวลา”<br><span class="en">Interval</span></td><td><b>FI</b> ได้ตามเวลาที่รู้ล่วงหน้า เช่น โปรฯ 11.11 ของขวัญปีใหม่</td><td><b>VI</b> ไม่รู้ว่าเมื่อไร เช่น สอบย่อยไม่บอกล่วงหน้า แจกรางวัลนาทีสุ่ม</td></tr>
+    </tbody>
+  </table></div>
+  <div class="note"><b>หมายเหตุ:</b> ในเอกสารต้นฉบับ ชื่อ Ratio กับ Interval สลับกับตัวอย่าง ตารางนี้จัดตามนิยามมาตรฐาน (Ratio = จำนวนครั้ง, Interval = เวลา) โดยใช้ตัวอย่างเดิมจากเอกสาร</div>
+  <p class="cap">แนวคิดอื่นของสกินเนอร์: การหยุดพฤติกรรม · การจำแนกสิ่งเร้า · การลงโทษ · การปั้นพฤติกรรม (Shaping)</p>
+
+  <h4>คลาสสิก vs การกระทำ</h4>
+  <div class="tbl"><table>
+    <thead><tr><th>ประเด็น</th><th>คลาสสิก (พาฟลอฟ)</th><th>การกระทำ (สกินเนอร์)</th></tr></thead>
+    <tbody>
+      <tr><td>ใครเริ่ม</td><td>สิ่งเร้าดึงการตอบสนองออกมา</td><td>อินทรีย์เป็นผู้กระทำเอง</td></tr>
+      <tr><td>การเสริมแรง</td><td>ให้ก่อน แล้วจึงตอบสนอง</td><td>ให้หลังตอบสนองถูกต้อง</td></tr>
+      <tr><td>รางวัล</td><td>ไม่จำเป็น (กฎความต่อเนื่อง)</td><td>จำเป็น (กฎแห่งผล)</td></tr>
+      <tr><td>สัตว์ทดลอง</td><td>รอเฉย ๆ จน CS และ UCS มากระตุ้น</td><td>ต้องว่องไวและลงมือทำ</td></tr>
+      <tr><td>ชนิดการตอบสนอง</td><td>ไม่ได้ตั้งใจ (Involuntary)</td><td>ตั้งใจ (Voluntary)</td></tr>
+    </tbody>
+  </table></div>
+
+  <h4>กลุ่มความคิดความเข้าใจ</h4>
+  <div class="cards">
+    <div class="card"><span class="i">เกสตัลท์ · 1913</span><b>โคห์เลอร์: การหยั่งเห็น</b>ลิงชิมแปนซีหาทางหยิบกล้วยที่สูง คำตอบ “ผุดขึ้น” ทันที อาศัยประสบการณ์เดิมและการเห็นความสัมพันธ์ทั้งหมด</div>
+    <div class="card"><span class="i">ทฤษฎีสนาม</span><b>โทลแมน: แผนที่ความคิด</b>หนูวิ่งในทางวกวนแล้ว “จำแผนที่” ได้ว่าอาหารอยู่ตรงไหน เรียนรู้ความคาดหวังว่าอะไรนำไปสู่อะไร</div>
+    <div class="card"><span class="i">ทฤษฎีสนาม</span><b>เลวิน: สนามชีวิต</b>การเรียนรู้ขึ้นกับบุคลิกภาพ ประสบการณ์ ค่านิยม และสภาพแวดล้อมของแต่ละคน</div>
+  </div>
+  <div class="memo"><b>ช่วยให้เรียนรู้ดีขึ้น</b> ด้านผู้เรียน: แรงจูงใจ ความตั้งใจ วัย · ด้านวิธีการ: การถ่ายโยง ลักษณะการฝึก การรู้ผลการเรียน การเสริมแรง</div>
+  <a class="backtop" href="#top">↑ กลับไปสารบัญ</a>
+</section>
+
+<!-- ================= บทที่ 7 ================= -->
+<section class="chapter" id="ch7" style="--ch:var(--c1)">
+  <div class="ch-head">
+    <div class="ch-num">07</div>
+    <div><div class="lbl">บทที่ 7</div><h2>แรงจูงใจ</h2></div>
+    <div class="tldr"><b>ใจความสำคัญ</b> แรงจูงใจคือสิ่งที่บุคคลคาดหวังซึ่งกระตุ้นให้แสดงพฤติกรรม เป็นพลังงาน กำหนดทิศทาง และกำหนดระดับความพยายาม เริ่มจาก <b>ความต้องการ</b> (ความขาด) ที่ทำให้เกิด <b>แรงขับ</b> มีทั้งแรงขับทางกาย (หิว กระหาย เพศ) และความต้องการทางจิตใจและสังคม อธิบายด้วย 4 ทฤษฎี เด่นที่สุดคือลำดับขั้นความต้องการของมาสโลว์</div>
+  </div>
+
+  <h3><span class="sec">7.1–7.2</span>วงจรของแรงจูงใจ</h3>
+  <div class="fig">
+    <div class="flow">
+      <div class="node"><b>ความต้องการ</b><small>Needs · สภาวะขาดแคลน เช่น ขาดอาหาร</small></div><div class="arr">→</div>
+      <div class="node"><b>แรงขับ</b><small>Drives · ถูกกระตุ้น เช่น รู้สึกหิว</small></div><div class="arr">→</div>
+      <div class="node hot"><b>พฤติกรรม</b><small>มีทิศทางและความพยายาม</small></div><div class="arr">→</div>
+      <div class="node"><b>บรรลุเป้าหมาย</b><small>แรงขับลดลง กลับสู่สมดุล</small></div>
+    </div>
+    <p class="cap">แรงจูงใจทำ 3 หน้าที่: ให้พลังงาน · กำหนดทิศทางและเป้าหมาย · กำหนดระดับความพยายาม</p>
+  </div>
+
+  <h3><span class="sec">7.3</span>แรงขับทางกายภาพ</h3>
+  <div class="fig">
+    <div class="fig-t">ความหิว: ไฮโปทาลามัสมีสวิตช์ 2 ตัว</div>
+    <div class="vs">
+      <div class="side"><h4>LH · Lateral hypothalamus</h4>ศูนย์ “เริ่มกิน”<br>กระตุ้น → อิ่มแล้วยังกินต่อ<br>ถูกทำลาย → หยุดกิน อาจอดตาย</div>
+      <div class="mid">⇄</div>
+      <div class="side alt"><h4>VMH · Ventromedial hypothalamus</h4>ศูนย์ “หยุดกิน”<br>กระตุ้น → หยุดกินทันที<br>ถูกทำลาย → กินไม่หยุด น้ำหนักเพิ่มได้ถึง 3 เท่า</div>
+    </div>
+    <p class="cap">ปัจจัยที่มีผลชั่วคราว: ระดับน้ำตาลในเลือด · การบีบตัวของกระเพาะ · อุณหภูมิร่างกาย</p>
+  </div>
+  <div class="cards">
+    <div class="card"><b>ความกระหาย</b>ทดแทนน้ำ 2 ทาง: ดื่มน้ำโดยตรง หรือดึงน้ำกลับจากไตก่อนเป็นปัสสาวะ</div>
+    <div class="card"><b>เพศ</b>แตกต่างตามบุคคลและวัฒนธรรม ปัจจุบันมองว่าพฤติกรรมรักร่วมเพศเป็นความหลากหลาย ไม่ใช่ความเจ็บป่วยทางจิต เกี่ยวกับร่างกาย ฮอร์โมน และการเลี้ยงดู</div>
+  </div>
+
+  <h3><span class="sec">7.4</span>แรงจูงใจทางจิตใจและสังคม 7 ชนิด</h3>
+  <div class="howto" style="margin-top:4px">
+    <span class="pill">การรับรู้สิ่งล่อใจ</span><span class="pill">ความอยากรู้อยากเห็น</span><span class="pill">ความก้าวร้าว</span><span class="pill">ใฝ่สัมฤทธิ์</span><span class="pill">ใฝ่สัมพันธ์</span><span class="pill">ใฝ่อำนาจ</span><span class="pill">ความเป็นอิสระ</span>
+  </div>
+
+  <h3><span class="sec">7.5</span>ทฤษฎีแรงจูงใจ</h3>
+  <div class="two">
+    <div class="fig">
+      <div class="fig-t">ลำดับขั้นความต้องการของมาสโลว์</div>
+      <div class="pyr">
+        <div style="width:38%;background:color-mix(in srgb,var(--c1) 100%,var(--ink) 10%)"><b>5 ความเป็นมนุษย์สมบูรณ์</b>Self-actualization</div>
+        <div style="width:54%;background:color-mix(in srgb,var(--c1) 85%,var(--surface))"><b>4 การนับถือตนเอง</b>Esteem</div>
+        <div style="width:70%;background:color-mix(in srgb,var(--c1) 70%,var(--surface))"><b>3 ความรักและเป็นเจ้าของ</b>Belongingness &amp; love</div>
+        <div style="width:86%;background:color-mix(in srgb,var(--c1) 58%,var(--surface))"><b>2 ความมั่นคงปลอดภัย</b>Safety</div>
+        <div style="width:100%;background:color-mix(in srgb,var(--c1) 46%,var(--surface))"><b>1 ความต้องการทางกาย</b>Physiological</div>
+      </div>
+      <p class="cap">ขั้นล่างต้องได้รับการตอบสนองก่อน จึงขยับขึ้นขั้นถัดไป เป้าหมายสูงสุดคือการรู้จักคุณค่าของตนเองอย่างแท้จริง</p>
+    </div>
+    <div class="fig">
+      <div class="fig-t">เปรียบเทียบ 4 ทฤษฎี</div>
+      <div class="cards" style="grid-template-columns:1fr;margin-top:0">
+        <div class="card"><b>แรงขับทางชีวภาพ · ฮัลล์</b>ร่างกายไม่สมดุล (หิว กระหาย เจ็บ) → เกิดแรงขับ → ทำพฤติกรรมเพื่อลดแรงขับ</div>
+        <div class="card"><b>จิตวิเคราะห์ · ฟรอยด์</b>แรงขับในจิตใต้สำนึก: สัญชาตญาณแห่งชีวิต vs แห่งความตาย ผ่านการกลั่นกรองโดยอิด อีโก้ ซูเปอร์อีโก้</div>
+        <div class="card"><b>ลำดับขั้นความต้องการ · มาสโลว์</b>ความต้องการ 5 ขั้นแบบพีระมิด</div>
+        <div class="card"><b>การเรียนรู้ทางสังคม</b>พฤติกรรมมาจากการเรียนรู้ทั้งทางตรงและทางอ้อม โดยสังเกตตัวแบบและผลที่ตัวแบบได้รับ</div>
+      </div>
+    </div>
+  </div>
+  <div class="memo"><b>เชื่อมโยงบท:</b> มาสโลว์ปรากฏในบทที่ 1 (มนุษยนิยม) บทที่ 7 (แรงจูงใจ) และบทที่ 9 (บุคลิกภาพ) · ไฮโปทาลามัสปรากฏในบทที่ 2, 7 และ 8</div>
+  <a class="backtop" href="#top">↑ กลับไปสารบัญ</a>
+</section>
+
+<!-- ================= บทที่ 8 ================= -->
+<section class="chapter" id="ch8" style="--ch:var(--c4)">
+  <div class="ch-head">
+    <div class="ch-num">08</div>
+    <div><div class="lbl">บทที่ 8</div><h2>อารมณ์</h2></div>
+    <div class="tldr"><b>ใจความสำคัญ</b> อารมณ์คือการเปลี่ยนสภาวะทางจิตใจที่ทำให้พฤติกรรมไม่เป็นไปตามปกติ มีศูนย์ควบคุมอยู่ที่ไฮโปทาลามัส เมื่อเกิดอารมณ์ ร่างกายเปลี่ยนแปลงหลายด้านและวัดได้ด้วยเครื่องมือ ทฤษฎีหลักต่างกันที่ลำดับ “ร่างกายตอบสนอง” กับ “รู้สึกอารมณ์” อะไรเกิดก่อน บทนี้ยังพูดถึงความคับข้องใจและความขัดแย้งในใจ 3 แบบ</div>
+  </div>
+
+  <h3><span class="sec">8.1</span>อารมณ์ 3 ลักษณะ</h3>
+  <div class="fig">
+    <svg viewBox="0 0 600 150" role="img" aria-label="เปรียบเทียบความแรงและระยะเวลาของ Emotion Mood Temperament" style="min-width:480px">
+      <g font-size="12">
+        <text x="0" y="30">Emotion</text><text x="0" y="46" class="mut" font-size="11">ค่อนข้างแรง</text>
+        <rect x="120" y="14" width="90" height="28" rx="5" style="fill:var(--c4)"/>
+        <text x="0" y="80">Mood</text><text x="0" y="96" class="mut" font-size="11">ชั่วคราว</text>
+        <rect x="120" y="68" width="230" height="20" rx="5" style="fill:color-mix(in srgb,var(--c4) 55%,var(--surface))"/>
+        <text x="0" y="130">Temperament</text><text x="0" y="146" class="mut" font-size="11">ยืนตัว / ถาวร</text>
+        <rect x="120" y="122" width="470" height="12" rx="5" style="fill:color-mix(in srgb,var(--c4) 30%,var(--surface))"/>
+        <text x="380" y="30" class="mut" font-size="11">แท่งสูง = แรง · แท่งยาว = นาน</text>
+      </g>
+    </svg>
+  </div>
+
+  <h3><span class="sec">8.2</span>ประเภทของอารมณ์</h3>
+  <div class="two">
+    <div class="fig"><div class="fig-t">ตามธรรมชาติของอารมณ์</div>
+      <div class="vs" style="grid-template-columns:1fr"><div class="side"><h4>อารมณ์พอใจ</h4>ทำให้เกิดความสุข</div><div class="side alt"><h4>อารมณ์ไม่พอใจ</h4>ทำให้เกิดความทุกข์</div></div></div>
+    <div class="fig"><div class="fig-t">ตามทฤษฎีของเครทช์และครัทช์ฟิลด์ (6 ประเภท)</div>
+      <ol style="margin:0;padding-left:1.2em;font-size:.92rem"><li>อารมณ์ขั้นพื้นฐานตามธรรมชาติ</li><li>เกิดจากการรับรู้สิ่งเร้าทางประสาท</li><li>เกิดจากความรู้สึกต่อตนเอง</li><li>ซาบซึ้งในศิลปะและธรรมชาติ</li><li>เกิดเป็นครั้งคราวจากเหตุการณ์</li><li>เกี่ยวข้องกับผู้อื่น</li></ol></div>
+  </div>
+
+  <h3><span class="sec">8.3–8.4</span>กระบวนการเกิดอารมณ์และผลต่อร่างกาย</h3>
+  <div class="fig">
+    <div class="flow">
+      <div class="node"><b>สิ่งเร้า</b><small>ภายนอกหรือภายในกระทบอวัยวะรับสัมผัส</small></div><div class="arr">→</div>
+      <div class="node"><b>เกิดความรู้สึก</b></div><div class="arr">→</div>
+      <div class="node"><b>สภาวะซาบซ่าน</b></div><div class="arr">→</div>
+      <div class="node"><b>ร่างกายเปลี่ยนจากปกติ</b></div><div class="arr">→</div>
+      <div class="node hot"><b>รู้ว่ามีอารมณ์</b></div>
+    </div>
+  </div>
+  <div class="two">
+    <div class="fig"><div class="fig-t">ร่างกายเปลี่ยนอย่างไรเมื่อเกิดอารมณ์</div>
+      <div class="howto" style="margin-top:0;gap:6px"><span class="pill">ผิวร้อน กระแสไฟฟ้าผิวเพิ่ม</span><span class="pill">ความดันเปลี่ยน</span><span class="pill">หายใจเปลี่ยน</span><span class="pill">ดวงตาเปลี่ยน</span><span class="pill">ขนลุก ผมตั้ง</span><span class="pill">น้ำลายแห้ง เหงื่อออก</span><span class="pill">เกร็ง มือสั่น</span><span class="pill">ต่อมไร้ท่อหลั่งฮอร์โมน</span><span class="pill">ระบบภายในเปลี่ยน</span></div></div>
+    <div class="fig"><div class="fig-t">อารมณ์ → ความต้องการ</div>
+      <table style="font-size:.88rem"><tbody>
+        <tr><td>กลัว</td><td>ต้องการความปลอดภัย</td></tr>
+        <tr><td>โกรธ</td><td>ต้องการต่อสู้</td></tr>
+        <tr><td>เมตตากรุณา</td><td>ต้องการปกป้องช่วยเหลือ</td></tr>
+        <tr><td>สงสัย</td><td>ต้องการอยากรู้อยากเห็น</td></tr>
+        <tr><td>หยิ่งผยอง</td><td>ต้องการอยู่เหนือผู้อื่น</td></tr>
+        <tr><td>เหงา</td><td>ต้องการอยู่ร่วมกับผู้อื่น</td></tr>
+      </tbody></table></div>
+  </div>
+
+  <h3><span class="sec">8.5</span>เครื่องมือศึกษาสภาพอารมณ์</h3>
+  <div class="tbl"><table>
+    <thead><tr><th>สิ่งที่วัด</th><th>เครื่องมือ</th></tr></thead>
+    <tbody>
+      <tr><td>การนำไฟฟ้าของผิวหนัง</td><td>Galvanic Skin Response (GSR) · เหงื่อเพิ่ม ความต้านทานผิวเปลี่ยน</td></tr>
+      <tr><td>ความดันโลหิต</td><td>Sphygmomanometer</td></tr>
+      <tr><td>แบบแผนการหายใจ</td><td>Pneumograph</td></tr>
+      <tr><td>การเต้นของหัวใจ</td><td>Electrocardiograph (EKG)</td></tr>
+      <tr><td>ทั้งสามอย่างพร้อมกัน</td><td>เครื่องจับเท็จ (Polygraph) บันทึก GSR + ความดัน + การหายใจ</td></tr>
+    </tbody>
+  </table></div>
+
+  <h3><span class="sec">8.6</span>ทฤษฎีอารมณ์: อะไรเกิดก่อน?</h3>
+  <div class="fig">
+    <div class="fig-t">ตัวอย่าง: เจอสุนัขดุวิ่งเข้าหา</div>
+    <div style="display:grid;gap:12px">
+      <div><span class="pill">ความเชื่อทั่วไป</span>
+        <div class="flow" style="margin-top:6px"><div class="node"><b>เห็นสุนัข</b></div><div class="arr">→</div><div class="node hot"><b>รู้สึกกลัว</b></div><div class="arr">→</div><div class="node"><b>หัวใจเต้นแรง</b></div></div>
+        <p class="cap">“หัวใจเต้นแรงเพราะฉันกลัว”</p></div>
+      <div><span class="pill">เจมส์-แลงจ์</span>
+        <div class="flow" style="margin-top:6px"><div class="node"><b>เห็นสุนัข</b></div><div class="arr">→</div><div class="node"><b>หัวใจเต้นแรง</b><small>ร่างกายตอบสนองก่อน</small></div><div class="arr">→</div><div class="node hot"><b>รู้สึกกลัว</b></div></div>
+        <p class="cap">“ฉันกลัวเพราะหัวใจเต้นแรง” · วิลเลียม เจมส์ (อเมริกา) + คาร์ล แลงจ์ (เดนมาร์ก)</p></div>
+      <div><span class="pill">แคนนอน-บาร์ด</span>
+        <div class="flow" style="margin-top:6px"><div class="node"><b>เห็นสุนัข</b></div><div class="arr">→</div><div class="node"><b>ไฮโปทาลามัส</b></div><div class="arr">→</div><div class="node hot"><b>กลัว + หัวใจเต้นแรง พร้อมกัน</b><small>ANS เร้าอวัยวะภายใน · Cerebral cortex สร้างความรู้สึก</small></div></div>
+        <p class="cap">ความรู้สึกและปฏิกิริยาทางกายเป็นอิสระจากกันและเกิดพร้อมกัน</p></div>
+      <div><span class="pill">สแคชเตอร์-ซิงเกอร์ (Cognitive)</span>
+        <div class="flow" style="margin-top:6px"><div class="node"><b>เห็นสุนัข</b></div><div class="arr">→</div><div class="node"><b>หัวใจเต้นแรง</b></div><div class="arr">→</div><div class="node"><b>ตีความ</b><small>“สถานการณ์นี้อันตราย”</small></div><div class="arr">→</div><div class="node hot"><b>รู้สึกกลัว</b></div></div>
+        <p class="cap">อารมณ์ = การตื่นตัวทางกาย + การรับรู้และความเข้าใจเป็นตัวกำหนด</p></div>
+    </div>
+  </div>
+
+  <h4>Differential-Emotions Theory ของแครอล อิซาร์ด: อารมณ์พื้นฐาน 10 ประเภท</h4>
+  <div class="cards" style="grid-template-columns:repeat(auto-fill,minmax(160px,1fr))">
+    <div class="card"><b>สนใจ ตื่นเต้น</b>ทำให้เรียนรู้ สร้างสรรค์</div>
+    <div class="card"><b>ร่าเริง</b>เชื่อมั่น รู้สึกเป็นที่รัก</div>
+    <div class="card"><b>ประหลาดใจ</b>สิ่งเร้าเปลี่ยนฉับพลัน</div>
+    <div class="card"><b>ไม่มีความสุข</b>พลัดพราก ล้มเหลว</div>
+    <div class="card"><b>โกรธ</b>พบสิ่งขัดขวาง</div>
+    <div class="card"><b>ขยะแขยง</b>สัมผัสที่ไม่พึงประสงค์</div>
+    <div class="card"><b>ดูถูก</b>ขาดเมตตาต่อสิ่งที่โกรธ</div>
+    <div class="card"><b>กลัว</b>ไม่แน่ใจในภัยที่จะมาถึง</div>
+    <div class="card"><b>ละอายใจ</b>อายเมื่อถูกลงโทษ</div>
+    <div class="card"><b>รู้สึกผิด</b>เมื่อรู้ว่าตนทำผิด</div>
+  </div>
+  <div class="fig">
+    <div class="fig-t">อารมณ์ซับซ้อน = อารมณ์พื้นฐานผสมกัน</div>
+    <div style="display:grid;gap:8px">
+      <div class="formula"><span class="tk" style="background:var(--ch);color:var(--surface)">วิตกกังวล</span><span class="op">=</span><span class="tk">กลัว</span><span class="op">+</span><span class="tk">โกรธ</span><span class="op">+</span><span class="tk">ไม่มีความสุข</span><span class="op">+</span><span class="tk">รู้สึกผิด / ละอาย</span></div>
+      <div class="formula"><span class="tk" style="background:var(--ch);color:var(--surface)">ซึมเศร้า</span><span class="op">=</span><span class="tk">ไม่มีความสุข</span><span class="op">+</span><span class="tk">โกรธ</span><span class="op">+</span><span class="tk">ดูถูก</span><span class="op">+</span><span class="tk">กลัว</span><span class="op">+</span><span class="tk">รู้สึกผิด / ละอาย</span></div>
+      <div class="formula"><span class="tk" style="background:var(--ch);color:var(--surface)">มุ่งร้าย</span><span class="op">=</span><span class="tk">โกรธ</span><span class="op">+</span><span class="tk">ดูถูก</span><span class="op">+</span><span class="tk">ขยะแขยง</span></div>
+      <div class="formula"><span class="tk" style="background:var(--ch);color:var(--surface)">ความรัก</span><span class="op">=</span><span class="tk">สนใจ</span><span class="op">+</span><span class="tk">สนุก</span></div>
+    </div>
+  </div>
+
+  <h3><span class="sec">8.7</span>ความคับข้องใจ (Frustration)</h3>
+  <div class="fig">
+    <div class="flow">
+      <div class="node"><b>สาเหตุ</b><small>อุปสรรคทางกาย/วัฒนธรรม · ขาดบางสิ่ง · แรงจูงใจขัดกัน</small></div><div class="arr">→</div>
+      <div class="node hot"><b>คับข้องใจ</b><small>เครียด กดดัน ทำงานด้อยลง</small></div><div class="arr">→</div>
+      <div class="node"><b>ปฏิกิริยา</b><small>Fixation หยุดอยู่กับที่ · Aggression ก้าวร้าว · Regression ถอยหลังไปทำเหมือนเด็ก · Resignation ยอมแพ้ หนีความจริง</small></div>
+    </div>
+  </div>
+
+  <h4>ความขัดแย้งในใจ 3 แบบ</h4>
+  <div class="cards">
+    <div class="card"><svg viewBox="0 0 200 60" aria-label="คนอยู่กลางระหว่างสองเป้าหมายที่อยากได้"><circle cx="100" cy="30" r="9" style="fill:var(--ink)"/><path d="M85,30 L30,30 M115,30 L170,30" style="stroke:var(--good)" stroke-width="3"/><path d="M38,22 L28,30 L38,38 M162,22 L172,30 L162,38" fill="none" style="stroke:var(--good)" stroke-width="3"/><circle cx="16" cy="30" r="10" style="fill:var(--good)"/><circle cx="184" cy="30" r="10" style="fill:var(--good)"/></svg><b>อยากได้ทั้งคู่</b>Approach–Approach · รักทั้งคู่ เลือกได้อย่างเดียว</div>
+    <div class="card"><svg viewBox="0 0 200 60" aria-label="คนอยู่กลางระหว่างสองสิ่งที่ไม่อยากได้"><circle cx="100" cy="30" r="9" style="fill:var(--ink)"/><path d="M30,30 L80,30 M170,30 L120,30" style="stroke:var(--bad)" stroke-width="3"/><path d="M72,22 L82,30 L72,38 M128,22 L118,30 L128,38" fill="none" style="stroke:var(--bad)" stroke-width="3"/><circle cx="16" cy="30" r="10" style="fill:var(--bad)"/><circle cx="184" cy="30" r="10" style="fill:var(--bad)"/></svg><b>ไม่อยากได้ทั้งคู่</b>Avoidance–Avoidance · เกลียดทั้งคู่ แต่ต้องเลือก</div>
+    <div class="card"><svg viewBox="0 0 200 60" aria-label="คนกับเป้าหมายเดียวที่มีทั้งข้อดีและข้อเสีย"><circle cx="50" cy="30" r="9" style="fill:var(--ink)"/><path d="M65,24 L140,24" style="stroke:var(--good)" stroke-width="3"/><path d="M132,17 L142,24 L132,31" fill="none" style="stroke:var(--good)" stroke-width="3"/><path d="M140,38 L65,38" style="stroke:var(--bad)" stroke-width="3"/><path d="M73,31 L63,38 L73,45" fill="none" style="stroke:var(--bad)" stroke-width="3"/><circle cx="160" cy="30" r="12" style="fill:color-mix(in srgb,var(--good) 50%,var(--bad))"/></svg><b>รักด้วยเกลียดด้วย</b>Approach–Avoidance · อยากได้แต่ก็อยากเลี่ยงในสิ่งเดียวกัน</div>
+  </div>
+  <div class="memo"><b>ขจัดความเครียดในการทำงาน 6 ข้อ</b> เตรียมงานให้พร้อม · มีปัญหารีบแก้ อย่าสะสม · หาคนรับฟัง · ตัดสินใจ อย่าค้างไว้ · พักผ่อนในบรรยากาศสบาย · รู้จักจุดอ่อนของตนแล้วหาทางแก้</div>
+  <a class="backtop" href="#top">↑ กลับไปสารบัญ</a>
+</section>
+
+<!-- ================= บทที่ 9 ================= -->
+<section class="chapter" id="ch9" style="--ch:var(--c5)">
+  <div class="ch-head">
+    <div class="ch-num">09</div>
+    <div><div class="lbl">บทที่ 9</div><h2>บุคลิกภาพ</h2></div>
+    <div class="tldr"><b>ใจความสำคัญ</b> บุคลิกภาพคือแบบแผนของพฤติกรรมและความคิดที่ค่อนข้าง <b>คงที่</b> และเป็นลักษณะเฉพาะตัว เกิดจากพันธุกรรมร่วมกับสิ่งแวดล้อม มีทฤษฎีอธิบาย 7 แนว ตั้งแต่รูปร่าง (เชลดอน) จิตวิเคราะห์ (ฟรอยด์ ยุง อีริคสัน) การเรียนรู้ทางสังคม มนุษยนิยม (โรเจอร์ส มาสโลว์) จนถึงแอดเลอร์ วัดได้ทั้งทางตรงและทางอ้อม</div>
+  </div>
+
+  <h3><span class="sec">9.1–9.3</span>องค์ประกอบและตัวกำหนด</h3>
+  <div class="fig">
+    <div class="mind">
+      <div class="center">บุคลิกภาพ</div>
+      <div class="br l"><b>พันธุกรรม</b>พื้นฐานขั้นต้น: ลักษณะทางกาย ความสามารถบางอย่าง</div>
+      <div class="br l"><b>สิ่งแวดล้อม</b>ปรุงแต่งให้ดีขึ้นหรือแย่ลง: ความต้องการ ความสนใจ เจตคติ ค่านิยม อารมณ์ ความเชื่อมั่น</div>
+      <div class="br l"><b>ร่างกายและอารมณ์</b> · สติปัญญาและความสามารถ</div>
+      <div class="br r"><b>ความสนใจและค่านิยม</b> · เจตคติทางสังคม</div>
+      <div class="br r"><b>การกำหนดแรงจูงใจ</b> · การแสดงออกและท่าทาง</div>
+      <div class="br r"><b>แนวโน้มอาการของโรค</b></div>
+    </div>
+    <p class="cap">ซ้ายบน = ตัวกำหนด 2 อย่าง · ที่เหลือ = องค์ประกอบ 7 ด้าน</p>
+  </div>
+
+  <h3><span class="sec">9.4</span>ทฤษฎีบุคลิกภาพ</h3>
+  <h4>1. เชลดอน: รูปร่างบอกบุคลิกภาพ</h4>
+  <div class="fig">
+    <svg viewBox="0 0 480 150" role="img" aria-label="รูปร่าง 3 แบบ อ้วนกลม ล่ำสัน ผอมบาง" style="min-width:380px">
+      <g style="fill:color-mix(in srgb,var(--c5) 40%,var(--surface));stroke:var(--c5)" stroke-width="2">
+        <circle cx="80" cy="28" r="14"/><ellipse cx="80" cy="82" rx="38" ry="40"/>
+        <circle cx="240" cy="26" r="13"/><path d="M200,48 L280,48 L262,118 L218,118Z"/>
+        <circle cx="400" cy="24" r="11"/><rect x="388" y="42" width="24" height="80" rx="8"/>
+      </g>
+      <g font-size="13" text-anchor="middle"><text x="80" y="140">Endomorphy · อ้วนกลม</text><text x="240" y="140">Mesomorphy · ล่ำสัน</text><text x="400" y="140">Ectomorphy · ผอมบาง</text></g>
+    </svg>
+  </div>
+
+  <h4>2. ฟรอยด์: พัฒนาการและบุคลิกภาพเมื่อชะงักงัน</h4>
+  <div class="tbl"><table>
+    <thead><tr><th>ขั้น</th><th class="num">อายุ</th><th>อวัยวะ</th><th>บุคลิกภาพที่อาจเกิด</th></tr></thead>
+    <tbody>
+      <tr><td>ปาก (Oral)</td><td class="num">0–1</td><td>ปาก</td><td>ดูด ขบเคี้ยว กัด ด่าทอ</td></tr>
+      <tr><td>ทวารหนัก (Anal)</td><td class="num">1–3</td><td>อวัยวะขับถ่าย</td><td>ตระหนี่ มักง่าย ฟุ่มเฟือย วางอำนาจ ระเบียบจัด เคร่งศีลธรรม</td></tr>
+      <tr><td>อวัยวะเพศ (Phallic)</td><td class="num">3–6</td><td>อวัยวะเพศ</td><td>เลียนแบบบทบาทพ่อแม่เพศเดียวกัน หาคู่คล้ายพ่อแม่ที่ผูกพัน</td></tr>
+      <tr><td>แฝง (Latency)</td><td class="num">6–12</td><td>อวัยวะเพศ</td><td>เรียนรู้พฤติกรรมทางเพศจากกลุ่มเพื่อน</td></tr>
+      <tr><td>วัยรุ่น (Genital)</td><td class="num">12+</td><td>อวัยวะเพศ</td><td>สนใจเพศตรงข้าม แสดงความเป็นชายจริงหญิงแท้</td></tr>
+    </tbody>
+  </table></div>
+  <div class="cards">
+    <div class="card"><b>อิด</b>ความต้องการพื้นฐาน ถ้าขาด = ไร้แรงจูงใจ · ถ้ามากเกิน = เพ้อฝัน เป็นเด็ก อาจก่ออาชญากรรม</div>
+    <div class="card"><b>อีโก้</b>ตัวแทนจิตสำนึก ใช้หลักความเป็นจริง ถ้ามากเกิน = ยึดตนเองเป็นศูนย์กลาง</div>
+    <div class="card"><b>สัญชาตญาณ 2 แบบ</b>แห่งชีวิต (อยู่รอด สมดุล) vs แห่งความตาย (ก้าวร้าว ทำร้าย)</div>
+  </div>
+
+  <h4>3. ยุง (Jung): โครงสร้างจิตและบุคลิกภาพ 2 แบบ</h4>
+  <div class="two">
+    <div class="fig"><div class="fig-t">โครงสร้างบุคลิกภาพของยุง</div>
+      <div class="howto" style="margin-top:0;gap:6px"><span class="pill">Ego จิตสำนึก</span><span class="pill">Personal unconscious จิตใต้สำนึกส่วนบุคคล</span><span class="pill">Collective unconscious จิตใต้สำนึกสะสม</span><span class="pill">Persona หน้ากาก</span><span class="pill">Anima / Animus</span><span class="pill">Shadow เงาแฝง</span></div></div>
+    <div class="fig"><div class="fig-t">ลักษณะบุคลิกภาพ</div>
+      <div class="vs"><div class="side"><h4>เก็บตัว</h4>Introvert</div><div class="mid">↔</div><div class="side alt"><h4>แสดงตัว</h4>Extrovert</div></div></div>
+  </div>
+
+  <h4>4. อีริคสัน: 8 ขั้นของชีวิต</h4>
+  <p class="prose">เหมือนกับบทที่ 4 ทุกประการ <a href="#ch4">ดูเส้นเวลา 8 ขั้นในบทที่ 4</a> (ไว้วางใจ → เป็นตัวเอง → ริเริ่ม → ขยัน → มีเอกลักษณ์ → ใกล้ชิด → เป็นหลักให้ผู้อื่น → มั่นคงสมบูรณ์)</p>
+
+  <h4>5. การเรียนรู้ทางสังคม</h4>
+  <div class="vs">
+    <div class="side"><h4>สกินเนอร์</h4>รางวัลและการลงโทษหล่อหลอมประสบการณ์จนกลายเป็นบุคลิกภาพ</div>
+    <div class="mid">+</div>
+    <div class="side alt"><h4>แบนดูรา</h4>เรียนรู้ทางสังคมโดย <b>สังเกตและเลียนแบบ</b> ผู้อื่น</div>
+  </div>
+
+  <h4>6. มนุษยนิยม</h4>
+  <div class="two">
+    <div class="fig">
+      <div class="fig-t">คาร์ล โรเจอร์ส: ทฤษฎีตัวตน 3 แบบ</div>
+      <svg viewBox="0 0 320 210" role="img" aria-label="วงกลมสามวงซ้อนกัน ตนที่ตนรับรู้ ตนตามจริง ตนตามอุดมคติ">
+        <circle cx="120" cy="85" r="62" style="fill:color-mix(in srgb,var(--c5) 22%,transparent);stroke:var(--c5)" stroke-width="2"/>
+        <circle cx="200" cy="85" r="62" style="fill:color-mix(in srgb,var(--c2) 22%,transparent);stroke:var(--c2)" stroke-width="2"/>
+        <circle cx="160" cy="140" r="62" style="fill:color-mix(in srgb,var(--c3) 22%,transparent);stroke:var(--c3)" stroke-width="2"/>
+        <g font-size="12.5" text-anchor="middle"><text x="92" y="60">ตนที่ตนรับรู้</text><text x="228" y="60">ตนตามจริง</text><text x="160" y="188">ตนตามอุดมคติ</text><text x="160" y="110" font-size="11">ยิ่งซ้อนกันมาก</text><text x="160" y="124" font-size="11">ยิ่งปรับตัวได้ดี</text></g>
+      </svg>
+      <p class="cap">Perceived self · Real self · Ideal self ประสบการณ์วัยเด็กจากคนใกล้ชิดสำคัญต่อการสร้างตัวตน</p>
+    </div>
+    <div class="fig">
+      <div class="fig-t">มาสโลว์: ลักษณะของผู้รู้จักตนเองอย่างถ่องแท้ (Self-actualization)</div>
+      <ul style="margin:0;padding-left:1.1em;font-size:.9rem;columns:2;column-gap:20px">
+        <li>รับรู้ความจริงถูกต้อง</li><li>ยอมรับตนเองและผู้อื่น</li><li>เป็นธรรมชาติ</li><li>สนใจปัญหานอกตัว</li><li>ชอบความสันโดษ</li><li>เป็นอิสระแก่ตน</li><li>สดชื่นกับสิ่งธรรมดา</li><li>รู้สึกเป็นส่วนหนึ่งของมนุษยชาติ</li><li>สัมพันธ์ใกล้ชิดผู้อื่นได้ดี</li><li>เป็นประชาธิปไตย</li><li>มีจริยธรรมสูง</li><li>มีอารมณ์ขัน</li><li>สร้างสรรค์</li><li>ปรับตัวเข้ากับสังคมได้ดี</li>
+      </ul>
+    </div>
+  </div>
+
+  <h4>7. แอดเลอร์: จิตวิทยาบุคคล</h4>
+  <div class="cards">
+    <div class="card"><b>ปมด้อย</b>Inferiority complex · ทุกคนมีปมด้อย</div>
+    <div class="card"><b>รูปแบบชีวิต</b>Style of life · แบบแผนการดำเนินชีวิต</div>
+  </div>
+  <div class="fig">
+    <div class="fig-t">ลำดับการเกิด (Birth order) กับบุคลิกภาพ</div>
+    <div class="stages" style="--n:4">
+      <div class="stage"><span class="age">คนแรก</span><b>รับผิดชอบสูง</b><p>เชื่อมั่นในตนเอง ชอบช่วยเหลือ</p></div>
+      <div class="stage"><span class="age">คนกลาง</span><b>ปรับตัวเก่ง</b><p>ปรับตัวได้ดีกว่าพี่และน้อง</p></div>
+      <div class="stage"><span class="age">คนเล็ก</span><b>เอาแต่ใจ</b><p>ชอบขอความช่วยเหลือ ไม่รู้จักโต</p></div>
+      <div class="stage"><span class="age">ลูกคนเดียว</span><b>คล้ายลูกคนแรก</b><p>เข้าโรงเรียนแล้วรู้ว่าตนไม่ใช่ศูนย์กลาง</p></div>
+    </div>
+  </div>
+
+  <h3><span class="sec">9.5</span>การวัดบุคลิกภาพ</h3>
+  <div class="vs">
+    <div class="side"><h4>ทางตรง (Direct)</h4>สังเกต สัมภาษณ์ แบบสอบถาม แบบทดสอบ เช่น MMPI</div>
+    <div class="mid">vs</div>
+    <div class="side alt"><h4>ทางอ้อม (Projective)</h4><ul><li>Rorschach: ภาพหยดหมึก 10 ภาพ</li><li>TAT: ภาพขาวดำ 19 ภาพ + ภาพว่าง 1</li><li>Play therapy: ใช้การเล่น (เด็ก)</li><li>Adult-Child Interaction Test</li></ul></div>
+  </div>
+  <a class="backtop" href="#top">↑ กลับไปสารบัญ</a>
+</section>
+
+<!-- ================= บทที่ 10 ================= -->
+<section class="chapter" id="ch10" style="--ch:var(--c2)">
+  <div class="ch-head">
+    <div class="ch-num">10</div>
+    <div><div class="lbl">บทที่ 10</div><h2>ความเข้าใจตนเองและผู้อื่น</h2></div>
+    <div class="tldr"><b>ใจความสำคัญ</b> การรู้จักชีวิตจริงคือการรู้ทั้งด้านบวกและด้านลบของตนเอง การเข้าใจผู้อื่นต้องยอมรับว่าแต่ละคนแตกต่างกัน และควร “ทดสอบความจริง” ก่อนตัดสินใคร เครื่องมือสำคัญในการสร้างสัมพันธภาพคือ <b>ความฉลาดทางอารมณ์ (EQ)</b> ซึ่งพัฒนาได้ กรมสุขภาพจิตสรุปเป็น ดี เก่ง สุข ส่วนโกลแมนเสนอวิธีพัฒนา 5 ด้าน</div>
+  </div>
+
+  <h3><span class="sec">10.1–10.2</span>ความเข้าใจในชีวิตและความสุข</h3>
+  <div class="vs">
+    <div class="side"><h4>เข้าใจแค่เปลือกนอก</h4>คิดว่ารู้จักตนเองแล้ว เพราะสวย รวย เก่ง นิสัยดี</div>
+    <div class="mid">→</div>
+    <div class="side alt"><h4>รู้จักชีวิตที่แท้จริง</h4>รู้ทั้งด้านบวกและลบของตนเอง ใช้ชีวิตไม่ประมาท ไม่หลงมัวเมา</div>
+  </div>
+  <div class="fig">
+    <div class="fig-t">การพัฒนาตนอย่างยั่งยืน ตามแนวพระธรรมปิฎก (ป.อ. ปยุตฺโต)</div>
+    <div class="stairs" style="--n:7">
+      <div class="step" style="--k:8;height:110px"><b>1</b>ปลุกจิตสำนึกการเรียนรู้</div>
+      <div class="step" style="--k:13;height:130px"><b>2</b>มีศีล ทำตามกติกาสังคม</div>
+      <div class="step" style="--k:18;height:150px"><b>3</b>เป็นอิสระจากวัตถุ</div>
+      <div class="step" style="--k:24;height:170px"><b>4</b>ฝึกให้ เสียสละ สงเคราะห์</div>
+      <div class="step" style="--k:30;height:190px"><b>5</b>รู้ทันความรู้สึก พัฒนาแรงจูงใจใฝ่ดี</div>
+      <div class="step" style="--k:38;height:210px"><b>6</b>ฝึกจิตด้วยสมาธิ</div>
+      <div class="step" style="--k:48;height:230px"><b>7</b>พัฒนาปัญญาให้เข้าใจความจริง</div>
+    </div>
+  </div>
+
+  <h3><span class="sec">10.3</span>รู้จักตนเองและรู้จักผู้อื่น</h3>
+  <div class="two">
+    <div class="fig">
+      <div class="fig-t">รู้จักตนเองได้จาก 4 ทาง</div>
+      <div class="cards" style="grid-template-columns:1fr 1fr;margin-top:0">
+        <div class="card"><b>ประสบการณ์</b>ข้อมูลจากชีวิตตนเอง</div>
+        <div class="card"><b>สังเกตตนเอง</b>วิเคราะห์ตนเอง</div>
+        <div class="card"><b>ส่องกระจก</b>มองตนเองจริง ๆ</div>
+        <div class="card"><b>เสียงสะท้อน</b>คำบอกเล่าจากผู้อื่น</div>
+      </div>
+      <p class="cap">สิ่งที่ควรรู้: ตนเป็นใคร สิทธิ หน้าที่ ความสามารถ ความต้องการ ความสนใจ นิสัย ศักยภาพทางกาย เศรษฐกิจ และสังคม</p>
+    </div>
+    <div class="fig">
+      <div class="fig-t">หลักพื้นฐานในการเข้าใจผู้อื่น</div>
+      <div class="vs" style="grid-template-columns:1fr">
+        <div class="side"><h4>ข้อ 1</h4>คนอาจแสดงออกคล้ายกัน แต่ภายในรู้สึกต่างกันมาก</div>
+        <div class="side alt"><h4>ข้อ 2</h4>บุคลิกภาพต่างกัน บางคนตัดสินใจด้วยข้อเท็จจริง บางคนด้วยอารมณ์</div>
+      </div>
+      <p class="cap">ใช้ความรู้เรื่องความแตกต่างเพื่อ “เข้าใจ” ไม่ใช่เพื่อ “ตัดสิน” ว่าใครดีกว่าใคร</p>
+    </div>
+  </div>
+  <div class="fig">
+    <div class="fig-t">การทดสอบความจริง: ตรวจความคิดของเราที่มีต่อผู้อื่น</div>
+    <div class="flow">
+      <div class="node"><b>1 พูดออกมา</b><small>ระบุความเชื่อเป็นถ้อยคำ</small></div><div class="arr">→</div>
+      <div class="node"><b>2 มีหลักฐานไหม</b><small>พอสนับสนุนความเชื่อหรือไม่</small></div><div class="arr">→</div>
+      <div class="node"><b>3 ตีความอย่างอื่นได้ไหม</b><small>หลักฐานเดียวกันอาจหมายถึงอย่างอื่น</small></div><div class="arr">→</div>
+      <div class="node hot"><b>4 หาข้อมูลเพิ่ม</b><small>คิดอย่างไม่ลำเอียง และเปิดใจเสมอ</small></div>
+    </div>
+    <p class="cap">หลักใหญ่ 2 ข้อ: ตั้งข้อสงสัยในความเชื่อของตนไว้ก่อน แล้วตรวจสอบด้วยหลักฐาน</p>
+  </div>
+
+  <h3><span class="sec">10.4</span>ความฉลาดทางอารมณ์ (EQ)</h3>
+  <div class="fig"><div class="vline">
+    <div class="ev"><div class="yr">เดิม</div><div class="tx">เชื่อว่า <b>IQ</b> เป็นปัจจัยหลักของความสำเร็จและความสุข</div></div>
+    <div class="ev"><div class="yr">1990</div><div class="tx"><b>ซาโลเวย์และเมเยอร์</b> พูดถึง EQ ครั้งแรก: ความสามารถรู้อารมณ์ของตนและผู้อื่น แยกแยะ และใช้นำทางความคิดและการกระทำ</div></div>
+    <div class="ev"><div class="yr">ต่อมา</div><div class="tx"><b>แดเนียล โกลแมน</b> (ฮาร์วาร์ด) เขียนหนังสือ Emotional Intelligence: เร่งตนสู่เป้าหมาย คุมความขัดแย้งในใจ รอคอยผลที่ดีกว่า เห็นใจผู้อื่น มีความหวัง</div></div>
+  </div></div>
+
+  <div class="fig">
+    <div class="fig-t">EQ ตามกรมสุขภาพจิต: ดี · เก่ง · สุข</div>
+    <div class="tree" style="min-width:680px">
+      <div class="root">EQ</div><div class="stem"></div>
+      <div class="kids" style="--edge:16.5%">
+        <div class="kid"><div class="box"><b>ดี</b></div><div class="sub"><div>ควบคุมอารมณ์และความต้องการตนเอง</div><div>เห็นใจผู้อื่น</div><div>รับผิดชอบ: ให้ รับ รับผิด ให้อภัย</div></div></div>
+        <div class="kid"><div class="box"><b>เก่ง</b></div><div class="sub"><div>รู้จักและสร้างแรงจูงใจให้ตนเอง</div><div>ตัดสินใจและแก้ปัญหา</div><div>สร้างสัมพันธภาพกับผู้อื่น</div></div></div>
+        <div class="kid"><div class="box"><b>สุข</b></div><div class="sub"><div>ภูมิใจในตนเอง</div><div>พึงพอใจในชีวิต มองโลกแง่ดี มีอารมณ์ขัน</div><div>สงบทางใจ รู้จักผ่อนคลาย</div></div></div>
+      </div>
+    </div>
+  </div>
+
+  <h4>โกลแมน: พัฒนา EQ 5 ด้าน</h4>
+  <div class="tbl"><table>
+    <thead><tr><th>ด้าน</th><th>เทคนิค</th></tr></thead>
+    <tbody>
+      <tr><td>1 รู้จักอารมณ์ตนเอง</td><td>เมื่อเกิดอารมณ์ เราอาจ <b>ถูกครอบงำ</b> · <b>ไม่ยินดียินร้าย</b> · หรือ <b>รู้เท่าทัน</b> ฝึกให้รู้ทันด้วยการทบทวนและฝึกสติ</td></tr>
+      <tr><td>2 จัดการอารมณ์ตนเอง</td><td>ทบทวน · เตรียมการแสดงอารมณ์ · รับรู้สิ่งที่เกิดขึ้น · สร้างโอกาสจากอุปสรรค · ผ่อนคลายความเครียด</td></tr>
+      <tr><td>3 สร้างแรงจูงใจให้ตนเอง</td><td>จัดลำดับสิ่งสำคัญ · ตั้งเป้าให้ชัด · มุ่งมั่น · ลดความสมบูรณ์แบบ · หาประโยชน์จากอุปสรรค · ทัศนคติดี · สร้างความหมายในชีวิต</td></tr>
+      <tr><td>4 รู้อารมณ์ผู้อื่น</td><td>สนใจการแสดงออก · อ่านความรู้สึก · ทำความเข้าใจ · แสดงความเห็นอกเห็นใจ</td></tr>
+      <tr><td>5 รักษาสัมพันธภาพ</td><td>สร้างความรู้สึกดี · แสดงน้ำใจ · ให้เกียรติอย่างจริงใจ · แสดงความชื่นชม</td></tr>
+    </tbody>
+  </table></div>
+  <div class="memo"><b>เคล็ดจำ:</b> ด้าน 1–3 เป็นเรื่องของ <b>ตัวเรา</b> (รู้ → จัดการ → จูงใจ) ด้าน 4–5 เป็นเรื่องของ <b>คนอื่น</b> (รู้ใจเขา → รักษาความสัมพันธ์)</div>
+  <a class="backtop" href="#top">↑ กลับไปสารบัญ</a>
+</section>
+
+<!-- ================= บทที่ 11 ================= -->
+<section class="chapter" id="ch11" style="--ch:var(--c3)">
+  <div class="ch-head">
+    <div class="ch-num">11</div>
+    <div><div class="lbl">บทที่ 11</div><h2>การเห็นคุณค่าในตนเอง</h2></div>
+    <div class="tldr"><b>ใจความสำคัญ</b> การเห็นคุณค่าในตนเอง (Self-esteem) คือการประเมินตนเองว่ามีคุณค่า มีความสามารถ และมีความสำคัญ ช่วยให้เผชิญอุปสรรคได้และมีความสุข ขึ้นกับ <b>ระยะห่างระหว่างภาพลักษณ์ของตนกับตนในอุดมคติ</b> ยิ่งใกล้ยิ่งเห็นคุณค่าในตนเองสูง และเป็นสิ่งที่เรียนรู้และพัฒนาได้</div>
+  </div>
+
+  <h3><span class="sec">11.1–11.2</span>ความหมายและความสำคัญ</h3>
+  <div class="fig">
+    <div class="flow">
+      <div class="node hot"><b>เห็นคุณค่าในตนเองสูง</b></div><div class="arr">→</div>
+      <div class="node"><b>มองตนเองแง่ดี</b><small>เชื่อมั่น มีความหวัง กล้าหาญ</small></div><div class="arr">→</div>
+      <div class="node"><b>มองผู้อื่นแง่ดีด้วย</b><small>ปรับตัวทางอารมณ์และสังคมได้</small></div><div class="arr">→</div>
+      <div class="node"><b>ผ่านอุปสรรค สำเร็จ มีความสุข</b></div>
+    </div>
+    <p class="cap">เป็นความรู้สึกภายในที่มาจากการประเมินคุณค่าและความสามารถของตน มีผลต่อทุกช่วงชีวิตของเด็ก</p>
+  </div>
+
+  <h3><span class="sec">11.3</span>พัฒนาการของการเห็นคุณค่าในตนเอง</h3>
+  <div class="fig">
+    <div class="stages" style="--n:2">
+      <div class="stage"><span class="age">0–2 ปี</span><b>ระยะก่อนรู้สำนึกตนเอง</b><p>สนใจแม่ก่อน แล้วสนใจตนเองผ่านกระจก จนแยกตนเองออกและพูดถึงตนเองได้</p></div>
+      <div class="stage"><span class="age">2–13 ปี</span><b>ปฏิบัติตนตามภายนอก</b><p>รวบรวมข้อมูล ประเมินบวกลบ คำวิจารณ์ของผู้ใหญ่มีพลังมาก · อายุ 8 ปี เริ่มแยกจิตใจกับร่างกาย</p></div>
+    </div>
+  </div>
+
+  <h3><span class="sec">11.4</span>องค์ประกอบของตน (Lovell, 1980)</h3>
+  <div class="cards">
+    <div class="card"><span class="i">1</span><b>ภาพลักษณ์ของตนเอง</b>Self image · ได้จากพ่อแม่ ครอบครัว เพื่อน</div>
+    <div class="card"><span class="i">2</span><b>ตัวตนในอุดมคติ</b>Ideal self · สร้างจากแบบอย่างที่ชื่นชม</div>
+    <div class="card"><span class="i">3</span><b>การเห็นคุณค่าในตนเอง</b>Self esteem · ตัดสินจากระยะห่างของข้อ 1 กับ 2</div>
+  </div>
+  <div class="two">
+    <div class="fig">
+      <div class="fig-t">ระยะห่างน้อย → เห็นคุณค่าในตนเองสูง</div>
+      <svg viewBox="0 0 300 150" role="img" aria-label="วงกลมสองวงซ้อนกันมาก">
+        <circle cx="130" cy="72" r="54" style="fill:color-mix(in srgb,var(--c3) 25%,transparent);stroke:var(--c3)" stroke-width="2"/>
+        <circle cx="170" cy="72" r="54" style="fill:color-mix(in srgb,var(--c2) 25%,transparent);stroke:var(--c2)" stroke-width="2"/>
+        <text x="92" y="76" font-size="12" text-anchor="middle">ภาพลักษณ์</text><text x="208" y="76" font-size="12" text-anchor="middle">อุดมคติ</text>
+        <text x="150" y="144" font-size="12" text-anchor="middle" style="fill:var(--good)">มั่นใจ สุขภาพจิตดี</text>
+      </svg>
+    </div>
+    <div class="fig">
+      <div class="fig-t">ระยะห่างมาก → เห็นคุณค่าในตนเองต่ำ</div>
+      <svg viewBox="0 0 300 150" role="img" aria-label="วงกลมสองวงอยู่ห่างกัน">
+        <circle cx="70" cy="72" r="50" style="fill:color-mix(in srgb,var(--c3) 25%,transparent);stroke:var(--c3)" stroke-width="2"/>
+        <circle cx="232" cy="72" r="50" style="fill:color-mix(in srgb,var(--c2) 25%,transparent);stroke:var(--c2)" stroke-width="2"/>
+        <path d="M124,72 L178,72" style="stroke:var(--bad)" stroke-width="2" stroke-dasharray="4 3"/>
+        <text x="70" y="76" font-size="12" text-anchor="middle">ภาพลักษณ์</text><text x="232" y="76" font-size="12" text-anchor="middle">อุดมคติ</text>
+        <text x="150" y="144" font-size="12" text-anchor="middle" style="fill:var(--bad)">วิตกกังวล ไม่มั่นคง</text>
+      </svg>
+    </div>
+  </div>
+
+  <h3><span class="sec">11.5</span>แนวทางสร้างการเห็นคุณค่าในตนเอง</h3>
+  <div class="cards">
+    <div class="card"><span class="i">1</span><b>บรรยากาศผ่อนคลาย</b>รับฟัง ยอมรับความคิดเห็น เสริมแรง ให้กำลังใจ</div>
+    <div class="card"><span class="i">2</span><b>แก้ปัญหาร่วมกัน</b>ใช้กระบวนการกลุ่ม โจทย์ปลายเปิด ให้ได้สัมผัสความสำเร็จ</div>
+    <div class="card"><span class="i">3</span><b>ให้แสดงความคิดเห็น</b>สะท้อนค่านิยมของตน และเข้าใจค่านิยมผู้อื่น</div>
+    <div class="card"><span class="i">4</span><b>ตั้งเป้าหมาย</b>มองไปข้างหน้า และระลึกถึงงานที่ทำสำเร็จแล้ว</div>
+    <div class="card"><span class="i">5</span><b>ให้ข้อมูลย้อนกลับ</b>วิเคราะห์ร่วมกัน ยอมรับสภาพตามความเป็นจริง</div>
+  </div>
+  <div class="memo"><b>เชื่อมโยงบท:</b> “ตนตามอุดมคติ” ของ Lovell ตรงกับ Ideal self ของโรเจอร์สในบทที่ 9 และความต้องการขั้นที่ 4 (Esteem) ของมาสโลว์ในบทที่ 7</div>
+  <a class="backtop" href="#top">↑ กลับไปสารบัญ</a>
+</section>
+
+<p class="foot">สรุปจากเอกสารประกอบการเรียนวิชาจิตวิทยาเบื้องต้น บทที่ 1–11 เพื่อใช้ทบทวน ควรอ่านคู่กับเอกสารต้นฉบับ จุดที่สรุปต่างจากต้นฉบับได้ระบุไว้ในกล่องหมายเหตุ</p>
+</main>
+</div>
+
+<script>
+(function(){
+  var root=document.documentElement, mq=window.matchMedia?matchMedia('(prefers-color-scheme: dark)'):null;
+  var btns=Array.prototype.slice.call(document.querySelectorAll('.theme button'));
+  function current(){var t=root.getAttribute('data-theme');return t||(mq&&mq.matches?'dark':'light');}
+  function sync(){var c=current();btns.forEach(function(b){b.setAttribute('aria-pressed',String(b.dataset.mode===c));});}
+  btns.forEach(function(b){b.addEventListener('click',function(){
+    root.setAttribute('data-theme',b.dataset.mode);
+    try{localStorage.setItem('psy-theme',b.dataset.mode);}catch(e){}
+    sync();});});
+  if(mq&&mq.addEventListener)mq.addEventListener('change',sync);
+  sync();
+})();
+</script>
+<script>
+(function(){
+  var links = Array.prototype.slice.call(document.querySelectorAll('.toc a'));
+  var mtoc = document.getElementById('mtoc');
+  links.forEach(function(a){ a.addEventListener('click', function(){ if(mtoc) mtoc.open = false; }); });
+  if(!('IntersectionObserver' in window)) return;
+  var secs = Array.prototype.slice.call(document.querySelectorAll('section.chapter'));
+  var io = new IntersectionObserver(function(entries){
+    entries.forEach(function(e){
+      if(e.isIntersecting){
+        var id = e.target.id;
+        links.forEach(function(a){ a.classList.toggle('on', a.getAttribute('href') === '#' + id); });
+      }
+    });
+  }, {rootMargin:'-35% 0px -60% 0px'});
+  secs.forEach(function(s){ io.observe(s); });
+})();
+</script>
+
+</body>
+</html>
